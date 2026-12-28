@@ -407,8 +407,11 @@ function start(){
  }
  const ceiling=block(env,-345,roomHeight,(far+kitchenWall)/2,back+345,2,kitchenWall-far,white);ceiling.castShadow=false;
  const displayStart=tvWall.children.length;
- block(tvWall,-1,skirtHeight,-125,1,roomHeight-skirtHeight,192,mat('#916c4f'));
- for(let j=0;j<48;j++)block(tvWall,0,skirtHeight,-31-4*j,.7,roomHeight-skirtHeight,3.5,oak);
+ // WPC Arena CD 1201: sample a narrow vertical strip of the procedural grain.
+ const arenaGrain=map.clone();arenaGrain.repeat.x=.06;arenaGrain.needsUpdate=true;
+ const arena=mat('#eee9e6',arenaGrain),arenaGrooves=mat('#bcb6b1');
+ block(tvWall,-1,skirtHeight,-125,1,roomHeight-skirtHeight,192,arenaGrooves);
+ for(let j=0;j<48;j++)block(tvWall,0,skirtHeight,-31-4*j,.7,roomHeight-skirtHeight,3.5,arena);
  const amber=mat('#99552e',across);
  let tvFrame;
  function art(i,z,y,w,h,onPanel=true){
