@@ -3,6 +3,7 @@
 body{margin:0}
 main{max-width:1230px;margin:auto;padding:24px clamp(12px,3vw,42px) 46px}
 header,.views,.zoom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+header a{color:#164e40;font-weight:600;padding:11px 0;text-underline-offset:3px}
 h1,h2,h3,p{margin:0 0 10px}
 h1,h2{font:normal clamp(30px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-.025em}
 h2{font-size:29px}h3{font-size:18px;margin-top:20px}
@@ -50,7 +51,7 @@ td:nth-child(2){text-align:center}
   :root{background:white;font:10pt/1.28 Arial,sans-serif;color:#172f27;print-color-adjust:exact}
   main{padding:0}h1{font-size:22pt}h2{font-size:16pt}h3{font-size:11pt;margin-top:10px}
   p,.small,header p{font-size:9pt;margin-bottom:6px}
-  .model,#print,#csv,.cuts>p:first-of-type{display:none}
+  .model,header a,#print,#csv,.cuts>p:first-of-type{display:none}
   .sheet{display:block}.plans{break-before:page;margin:0;border:none;padding:0}
   .drawing{grid-template-columns:35% 63%;gap:2%}
   .scroll{overflow:visible;margin:6px 0}
