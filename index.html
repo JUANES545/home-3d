@@ -112,6 +112,15 @@ summary{cursor:pointer;font-weight:600;padding:12px 0} a{color:#215646}</style>
 </div>
 <p>Puf: 86 × 56 × 40 cm. Sofá: 180 cm de largo, 89 de alto y 79 de fondo. Guardapolvo: 8 cm de alto y ≈1 cm de espesor.</p>
 <p>Distribución orientativa. No usar para cortes.</p>
+<details id="credits">
+<summary>Créditos de las láminas</summary>
+<p>Fuentes: Wikimedia Commons. Cada copia reducida conserva la licencia o el estado de dominio público de su original.</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Cocora.JPG">Palma · Cocora</a>, Dorielladufontaine. Recorte, ampliación con OmniSR 2× y NMKD 4×, enderezado y blanco y negro. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:A_monograph_of_the_Trochilid%C3%A6,_or_family_of_humming-birds_(Plate_14)_(6987076117).jpg">Colibrí · Lámina 14</a>, John Gould y H. C. Richter, Smithsonian Libraries (monographTrochi1Goul n195). Recorte, ajustes de fondo y tono. Dominio público.</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Album_de_la_flora_m%C3%A9dico-farmac%C3%A9utica_%C3%A9_industrial,_ind%C3%ADgena_y_ex%C3%B3tica_(Pl._55)_BHL11238536.jpg">Café · Lámina 55</a>, Vicente Martin de Argenta, NY Botanical Garden. Recorte, ajustes de fondo y tono. Dominio público.</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Danaus_plexippus_MHNT_dos.jpg">Monarca</a>, Didier Descouens, MHNT. Recorte y ajuste de tono. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Cordillera_central_-_Costado_occidental_-_Municipio_de_G%C3%A9nova_(Quind%C3%ADo)_(15322144709).jpg">Cordillera Central</a>, Alejandro Bayer Tamayo. Recorte, inversión horizontal y blanco y negro en la lámina impresa. <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</p>
+</details>
 </aside>
 <section aria-label="Modelo del separador">
 <p id="still">Vista 3D no disponible. <a href="room-divider/">Ver el plano del separador</a></p>
@@ -412,29 +421,36 @@ function start(){
  const arena=mat('#eee9e6',arenaGrain),arenaGrooves=mat('#bcb6b1');
  block(tvWall,-1,skirtHeight,-125,1,roomHeight-skirtHeight,192,arenaGrooves);
  for(let j=0;j<48;j++)block(tvWall,0,skirtHeight,-31-4*j,.7,roomHeight-skirtHeight,3.5,arena);
- const amber=mat('#99552e',across);
- let tvFrame;
- function art(i,z,y,w,h,onPanel=true){
+ const amber=mat('#ddc6a9',across);
+ const printLoader=new T.TextureLoader().setPath('prints/');
+ function art(file,z,y,w,h,onPanel=true){
    const x=onPanel ? .8 : -1;
    const border=block(tvWall,x,y-h/2,z,2,h,w,black);
-   if(i===5)tvFrame=border;
-   const tex=lakeTexture.clone();
-   if(i!==5){tex.repeat.x=.3;tex.offset.x=i*.16;}
-   tex.needsUpdate=true;
-   const face=mesh(tvWall,new T.PlaneGeometry(w-2,h-2),new T.MeshBasicMaterial({map:tex}),x+2.1,y,z);
+   const tex=file?printLoader.load(file,update,undefined,error=>{
+     console.error(file,error);
+     $('err').textContent='No se pudo cargar una lámina. Recarga la página.';
+     $('err').hidden=false;
+   }):lakeTexture;
+   tex.colorSpace=T.SRGBColorSpace;
+   const opening=file?new T.PlaneGeometry(w*.95,h*.95):new T.PlaneGeometry(w-2,h-2);
+   const face=mesh(tvWall,opening,new T.MeshBasicMaterial({map:tex}),x+2.1,y,z);
    face.rotation.y=Math.PI/2;face.castShadow=false;
+   return border;
  }
- art(5,-125,130,124,71);
- for(let j=1;j<4;j++)art(j,-125+(2-j)*39,196,30,20);
- const duna=mat('#d5b899',across),lacquer=mat('#ffffff');
+ const tvFrame=art(null,-125,130,124,71);
+ art('02-Colibri-30x20.jpg',-86,196,30,20);
+ art('03-Cafe-30x20.jpg',-125,196,30,20);
+ art('04-Monarca-30x20.jpg',-164,196,30,20);
+ const duna=mat('#dfc6a6',across),lacquer=mat('#ffffff');
  const cabinet=group(tvWall);
- block(cabinet,1,42,-125,28.2,35,150,duna);
+ block(cabinet,1,42,-125,28.2,33.5,150,lacquer);
+ block(cabinet,1,75.5,-125,30,1.5,150,duna);
  for(let i=0;i<2;i++)block(cabinet,29.2,42.2,-87.5-i*75,1.8,33,74.6,lacquer);
  const tvCenter=-131.5+16;
  for(const piece of tvWall.children.slice(displayStart))piece.position.z+=tvCenter+125;
  const column=(tvCenter-96+far+7)/2;
- art(0,column,151.5,28,35,false);
- art(4,column,108.5,28,35,false);
+ art('01-Palma-28x35.jpg',column,151.5,28,35,false);
+ art('05-Cordillera-28x35.jpg',column,108.5,28,35,false);
  block(ledge,-1,84,6,22,4,52,white);
  mesh(ledge,ball,grey,11,94,-7).scale.setScalar(6);
  // Estimated kitchen run, from laundry to breakfast bar, independent of the measured room.
