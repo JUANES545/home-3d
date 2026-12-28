@@ -416,15 +416,30 @@ function start(){
  }
  const ceiling=block(env,-345,roomHeight,(far+kitchenWall)/2,back+345,2,kitchenWall-far,white);ceiling.castShadow=false;
  const displayStart=tvWall.children.length;
- // WPC Arena CD 1201: sample a narrow vertical strip of the procedural grain.
- const arenaGrain=map.clone();arenaGrain.repeat.x=.06;arenaGrain.needsUpdate=true;
- const arena=mat('#eee9e6',arenaGrain),arenaGrooves=mat('#bcb6b1');
- block(tvWall,-1,skirtHeight,-125,1,roomHeight-skirtHeight,192,arenaGrooves);
- for(let j=0;j<48;j++)block(tvWall,0,skirtHeight,-31-4*j,.7,roomHeight-skirtHeight,3.5,arena);
+ // Arena CD 1201, in cm. The 2.3 total includes the estimated backing.
+ const wallX=-1,panelDepth=2.3,panelFront=wallX+panelDepth,panelHeight=roomHeight-skirtHeight;
+ const backing=.55,panelWidth=16,ribPitch=panelWidth/4,ribWidth=1.35,radius=.05;
+ const profile=new T.Shape();
+ profile.moveTo(0,0);profile.lineTo(backing,0);
+ for(let j=0;j<4;j++){
+   const left=(j+.5)*ribPitch-ribWidth/2,right=left+ribWidth;
+   profile.lineTo(backing,left);
+   profile.lineTo(panelDepth-radius,left);
+   profile.quadraticCurveTo(panelDepth,left,panelDepth,left+radius);
+   profile.lineTo(panelDepth,right-radius);
+   profile.quadraticCurveTo(panelDepth,right,panelDepth-radius,right);
+   profile.lineTo(backing,right);
+ }
+ profile.lineTo(backing,panelWidth);profile.lineTo(0,panelWidth);profile.closePath();
+ const panel=new T.ExtrudeGeometry(profile,{depth:panelHeight,bevelEnabled:false,curveSegments:3});
+ const {position:panelPos,uv:panelUV}=panel.attributes;
+ for(let i=0;i<panelPos.count;i++)panelUV.setXY(i,panelPos.getY(i)/panelWidth,panelPos.getZ(i)/panelHeight);
+ const arena=mat('#eee9e6',map);
+ for(let j=0;j<12;j++)mesh(tvWall,panel,arena,wallX,skirtHeight,-125+(6-j)*panelWidth).rotation.x=-Math.PI/2;
  const amber=mat('#ddc6a9',across);
  const printLoader=new T.TextureLoader().setPath('prints/');
  function art(file,z,y,w,h,onPanel=true){
-   const x=onPanel ? .8 : -1;
+   const x=onPanel ? panelFront+.1 : wallX;
    const border=block(tvWall,x,y-h/2,z,2,h,w,black);
    const tex=file?printLoader.load(file,update,undefined,error=>{
      console.error(file,error);
@@ -443,9 +458,10 @@ function start(){
  art('04-Monarca-30x20.jpg',-164,196,30,20);
  const duna=mat('#dfc6a6',across),lacquer=mat('#ffffff');
  const cabinet=group(tvWall);
- block(cabinet,1,42,-125,28.2,33.5,150,lacquer);
- block(cabinet,1,75.5,-125,30,1.5,150,duna);
- for(let i=0;i<2;i++)block(cabinet,29.2,42.2,-87.5-i*75,1.8,33,74.6,lacquer);
+ cabinet.position.x=panelFront+.3;
+ block(cabinet,0,42,-125,28.2,33.5,150,lacquer);
+ block(cabinet,0,75.5,-125,30,1.5,150,duna);
+ for(let i=0;i<2;i++)block(cabinet,28.2,42.2,-87.5-i*75,1.8,33,74.6,lacquer);
  const tvCenter=-131.5+16;
  for(const piece of tvWall.children.slice(displayStart))piece.position.z+=tvCenter+125;
  const column=(tvCenter-96+far+7)/2;
