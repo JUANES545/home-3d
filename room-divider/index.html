@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="workshop.css">
 <main>
   <header>
-    <div><h1>Separador Galería A</h1><p>Solo para cotización · Medidas en mm · Rev. 03</p></div>
+    <div><h1>Separador Galería A</h1><p>Solo para cotización · Medidas en mm · Rev. 04</p></div>
     <button id="print">Imprimir / Guardar PDF</button>
   </header>
   <p class="brief"><b>760 ancho × 2370 alto × 150 fondo</b> · Roble arena (referencia) · Muro izquierdo desde la sala</p>
@@ -29,12 +29,13 @@
     </section>
     <section class="cuts">
       <h2>Despiece</h2>
-      <p><b>Base con 2 puertas batientes lisas sin tiradores.</b><br>Interior sin división: 724 × 304 × 114 (sin herrajes).</p>
+      <p><b>2 puertas batientes lisas sin tiradores.</b><br>2 espacios de 353 × 304 × 114 cada uno (sin herrajes).</p>
       <div class="scroll"><table>
         <thead><tr><th>Pieza</th><th>Ud.</th><th>Medida en mm</th></tr></thead>
         <tbody id="cutRows"></tbody>
       </table></div>
-      <p class="small">Herrajes para 2 puertas: cotización aparte.</p>
+      <p class="small">G: apoyo bajo ambos costados y el tabique central.<br>
+        <b>Para cotizar:</b> anclaje antivuelco a muro y uniones entre los 3 tramos. Herrajes de puertas aparte.</p>
       <button id="csv">Descargar despiece CSV</button>
     </section>
   </div>
@@ -50,25 +51,28 @@
           <tbody id="levels"></tbody>
         </table></div>
         <p>Listones: 19 × 30 · Separación 31 · Frente 117 · Dorso 3</p>
-        <h3>Base con puertas · Perfil</h3>
-        <svg class="base" viewBox="0 0 530 268" role="img" aria-label="Sección de la base: zócalo de 80, caja de 322 y tapa de 18. Altura visible 420.">
+        <h3>Base · Sección por el tabique central</h3>
+        <svg class="base" viewBox="0 0 530 268" role="img" aria-label="Base de 420: zócalo de 80, caja de 322 y tapa de 18. Tabique central de 18 entre el piso y la tapa, detrás de las puertas.">
           <g fill="#dcb786" stroke="#674f37" stroke-width="1">
             <path d="M82 34h75v9H82zM82 44h9v159h-9zM148 43h9v161h-9zM91 195h57v9H91z"/>
+            <rect x="91" y="43" width="57" height="152" fill="#c69a64"/>
             <path fill="#95734d" d="M92 204h55v40H92z"/>
           </g>
           <g fill="none" stroke="currentColor">
             <path d="M24 244H510M62 34v210M55 34h14m-14 210h14M82 26v-9m75 9v-9M82 22h75"/>
-            <path d="M158 38h45M158 118h45M158 200h45M148 223h55"/>
+            <path d="M158 38h45M120 66h83M86 145h117M153 166h50M120 200h83M148 223h55"/>
           </g>
           <g fill="currentColor" font-size="14">
             <text x="120" y="15" text-anchor="middle">150</text><text x="27" y="144">420</text>
             <text x="213" y="43">C · Repisa / tapa 18</text>
-            <text x="213" y="99">Caja 322 · Interior sin herrajes</text>
-            <text x="213" y="123">724 ancho × 304 alto × 114 fondo</text>
+            <text x="213" y="71">F4 · Tabique 18 · X 371</text>
+            <text x="213" y="99">Caja 322 · 2 espacios sin herrajes</text>
+            <text x="213" y="123">Cada uno: 353 ancho × 304 alto × 114 fondo</text>
             <text x="213" y="150">F3 · Puertas batientes 18 · Juntas 2</text>
             <text x="213" y="171">F1 · Trasera 18</text>
             <text x="213" y="205">F2 · Piso 18</text>
-            <text x="213" y="228">G · Zócalo 80 · Frente y dorso 20 · Lados 30</text>
+            <text x="213" y="228">G · Zócalo 760 × 110 × 80</text>
+            <text x="213" y="249">Retiro frontal y posterior: 20</text>
             <text x="82" y="263">Sala</text><text x="148" y="263">Cocina</text>
           </g>
         </svg>
@@ -81,7 +85,7 @@
   </section>
   <noscript>Activa JavaScript para ver el despiece, el plano y el 3D.</noscript>
 </main>
-<script src="parts.js?v=03"></script>
+<script src="parts.js?v=04"></script>
 <script src="../three.min.js"></script>
-<script src="workshop.js?v=03"></script>
+<script src="workshop.js?v=04"></script>
 </html>

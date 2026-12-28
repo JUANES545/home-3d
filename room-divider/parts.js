@@ -26,7 +26,8 @@ const dividerParts = (() => {
   add('F1','Trasera de caja',2,18,80,132,724,322,18,'base');
   add('F2','Piso de caja',2,18,80,18,724,18,114);
   for (const x of [20,381]) add('F3','Puerta batiente lisa',2,x,82,0,359,318,18,'base');
-  add('G','Zócalo · conjunto',2,30,0,20,700,80,110,'plinth');
+  add('F4','Tabique central de caja',2,371,98,18,18,304,114,'base');
+  add('G','Zócalo armado',2,0,0,20,760,80,110,'plinth');
   add('H1','Tapeta superior',0,-10,1372,2,10,978,146,'scribe');
   add('H2','Tapeta media',1,-10,402,2,10,970,146,'scribe');
   add('H3','Tapeta inferior',2,-10,85,2,10,317,146,'scribe');

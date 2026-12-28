@@ -20,9 +20,12 @@ byId('csv').onclick=()=>{
   const lines=['Código;Pieza;Cantidad;Largo mm;Fondo o ancho mm;Espesor o alto mm;Estado'];
   for(const [id,items] of sorted){
     const p=items[0];
-    const status=id==='F3'?'Sin tiradores. Herrajes para 2 puertas por separado':p.kind==='plinth'?'Conjunto armado':p.kind==='scribe'?'Medida aproximada':'Medida final para cotización';
+    const status=id==='F3'?'Sin tiradores. Herrajes para 2 puertas por separado':
+      p.kind==='plinth'?'Apoyo bajo ambos costados y el tabique central':
+      p.kind==='scribe'?'Medida aproximada':'Medida final para cotización';
     lines.push([id,p.name,items.length,...dimensions(p),status].join(';'));
   }
+  lines.push(';Anclaje antivuelco a muro;;;;;Para cotizar',';Uniones entre los 3 tramos;;;;;Para cotizar');
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
   link.download='Galeria-A-cotizacion-mm.csv';link.click();
@@ -58,7 +61,11 @@ function elevation(){
     const top=2370-y;
     svg+=`<path d="M760 ${top}h60" stroke="#25483d"/><text x="840" y="${top+14}" text-anchor="start">${y}</text>`;
   }
-  svg+='<text x="198" y="2147">F3</text><text x="560" y="2147">F3</text><text x="380" y="2347" fill="white">G</text><text x="380" y="2460" font-size="42">Anchos libres · ↕ alto libre</text></g></g>';
+  const [divider]=groups.get('F4');
+  const top=2370-divider.y-divider.h;
+  svg+=`<path d="M${divider.x} ${top}v${divider.h}M${divider.x+divider.w} ${top}v${divider.h}" stroke="#25483d" stroke-width="3" stroke-dasharray="12 9"/>`;
+  svg+='<path d="M380 1970v-74" stroke="#25483d" stroke-width="3"/><text x="380" y="1885" font-size="40">F4</text>';
+  svg+='<text x="198" y="2118">F3</text><text x="560" y="2118">F3</text><text x="198" y="2174">353</text><text x="560" y="2174">353</text><text x="380" y="2347" fill="white">G</text><text x="380" y="2460" font-size="42">Anchos libres · ↕ alto libre</text></g></g>';
   byId('front').innerHTML=svg;
 }
 elevation();
@@ -142,7 +149,7 @@ function viewer(T){
     }
     const items=groups.get(id);
     byId('hint').textContent=items?`${id} · ${items[0].name} · ${items.length} ud. · ${measurements(items[0])} mm`:
-      mode==='split'?'Tramos: 998 + 970 + 402 mm':doorsOpen?'Interior sin herrajes: 724 × 304 × 114 mm':'Arrastra para girar · Toca una pieza para ver sus medidas';
+      mode==='split'?'Tramos: 998 + 970 + 402 mm':doorsOpen?'2 espacios de 353 × 304 × 114 mm cada uno (sin herrajes)':'Arrastra para girar · Toca una pieza para ver sus medidas';
     update();
   }
   function view(name){
