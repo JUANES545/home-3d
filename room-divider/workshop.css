@@ -34,11 +34,10 @@ td:nth-child(2){text-align:center}
 #cutRows b{display:inline-block;min-width:28px;color:#175749}
 #cutRows tr:hover,#cutRows tr.active{background:#f1e1c6}
 #cutRows button[aria-pressed=true]{color:#20372e}
-.plans,footer{border-top:2px solid #31594b;padding-top:22px;margin-top:32px}
+.plans{border-top:2px solid #31594b;padding-top:22px;margin-top:32px}
 .drawing{grid-template-columns: minmax(285px, .8fr) minmax(440px,1.2fr)}
 .drawing svg{display:block;width:100%;height:auto}
 #front{max-width:420px;margin:14px auto}
-footer p{max-width:95ch}
 @media(max-width:850px){
   .sheet,.drawing{grid-template-columns:1fr}.model{position:static}
   #stage{height:clamp(405px,62svh,620px)}
@@ -59,6 +58,6 @@ footer p{max-width:95ch}
   #cutRows td:first-child,th,td{padding:5px}
   #levels td,.drawing th{font-size:8pt;padding:3px}
   #cutRows tr.active{background:transparent}
-  .brief{margin:8px 0;padding:8px}footer{margin-top:10px;padding-top:10px}
-  tr,footer{break-inside:avoid}
+  .brief{margin:8px 0;padding:8px}
+  tr{break-inside:avoid}
 }
