@@ -6,10 +6,10 @@
 <link rel="stylesheet" href="workshop.css">
 <main>
   <header>
-    <div><h1>Separador Galería A</h1><p>Solo para cotizar, no para cortar · Medidas en mm · Rev. 02</p></div>
+    <div><h1>Separador Galería A</h1><p>Solo para cotización · Medidas en mm · Rev. 03</p></div>
     <button id="print">Imprimir / Guardar PDF</button>
   </header>
-  <p class="brief"><b>760 ancho × 2370 alto × 150 fondo</b> · Acabado sugerido: roble arena. Desde la sala, muro a la izquierda.</p>
+  <p class="brief"><b>760 ancho × 2370 alto × 150 fondo</b> · Roble arena (referencia) · Muro izquierdo desde la sala</p>
   <div class="sheet">
     <section class="model">
       <div class="views" aria-label="Vista del separador" role="group">
@@ -18,38 +18,39 @@
         <button data-view="back">Dorso</button>
         <button data-view="side">Perfil</button>
         <button data-view="split">Por tramos</button>
+        <button id="doors">Abrir puertas</button>
       </div>
       <div id="stage">
         <canvas tabindex="0" aria-label="Separador. Flechas para girar, más y menos para ampliar, Inicio para volver al conjunto."></canvas>
         <svg id="dimensions" aria-hidden="true"></svg>
         <div class="zoom"><button id="minus" aria-label="Alejar">−</button><button id="plus" aria-label="Acercar">+</button><button id="reset">Ajustar</button></div>
       </div>
-      <p id="hint" role="status">Arrastra para girar. Toca una pieza para identificarla.</p>
+      <p id="hint" role="status"></p>
     </section>
     <section class="cuts">
       <h2>Despiece</h2>
-      <p>Largo × fondo o ancho × espesor final. Selecciona una pieza para verla en 3D.</p>
+      <p><b>Base con 2 puertas batientes lisas sin tiradores.</b><br>Interior sin división: 724 × 304 × 114 (sin herrajes).</p>
       <div class="scroll"><table>
         <thead><tr><th>Pieza</th><th>Ud.</th><th>Medida en mm</th></tr></thead>
         <tbody id="cutRows"></tbody>
       </table></div>
-      <p class="small">G: zócalo armado, no macizo. H1 a H3: ajustar al muro. Descontar cantos y uniones.</p>
+      <p class="small">Herrajes para 2 puertas: cotización aparte.</p>
       <button id="csv">Descargar despiece CSV</button>
     </section>
   </div>
   <section class="plans">
-    <h2>Vista frontal y medidas</h2>
+    <h2>Medidas en mm</h2>
     <div class="drawing">
       <svg id="front" viewBox="0 0 1260 2640" role="img" aria-label="Alzado frontal acotado. Alturas desde el piso a la derecha, luces interiores en cada nicho."></svg>
       <div>
         <h3>4 niveles, de arriba abajo</h3>
-        <p>X: del canto izquierdo del cuerpo (sin tapeta) al canto izquierdo de la pieza. Altura: del piso terminado a la cara superior de la repisa.</p>
+        <p>X: cantos izquierdos, sin tapeta. Altura: del piso a la cara superior de la repisa.</p>
         <div class="scroll"><table>
           <thead><tr><th>Nivel</th><th>Altura</th><th>Alto libre</th><th>X tabique</th><th>X listones</th></tr></thead>
           <tbody id="levels"></tbody>
         </table></div>
-        <p>Listones: 19 de frente × 30 de fondo. Dejar 31 entre listones, 117 al frente (sala) y 3 atrás.</p>
-        <h3>Base de perfil</h3>
+        <p>Listones: 19 × 30 · Separación 31 · Frente 117 · Dorso 3</p>
+        <h3>Base con puertas · Perfil</h3>
         <svg class="base" viewBox="0 0 530 268" role="img" aria-label="Sección de la base: zócalo de 80, caja de 322 y tapa de 18. Altura visible 420.">
           <g fill="#dcb786" stroke="#674f37" stroke-width="1">
             <path d="M82 34h75v9H82zM82 44h9v159h-9zM148 43h9v161h-9zM91 195h57v9H91z"/>
@@ -61,21 +62,20 @@
           </g>
           <g fill="currentColor" font-size="14">
             <text x="120" y="15" text-anchor="middle">150</text><text x="27" y="144">420</text>
-            <text x="213" y="43">C · Tapa de 18 del tramo medio</text>
-            <text x="213" y="99">Caja de 322 · interior sin herrajes:</text>
+            <text x="213" y="43">C · Repisa / tapa 18</text>
+            <text x="213" y="99">Caja 322 · Interior sin herrajes</text>
             <text x="213" y="123">724 ancho × 304 alto × 114 fondo</text>
-            <text x="213" y="150">F3 · Frentes de 18, juntas de 2</text>
-            <text x="213" y="171">F1 · Trasera de 18 hacia la cocina</text>
-            <text x="213" y="205">F2 · Piso de 18 entre caras</text>
-            <text x="213" y="228">G · Zócalo de 80, retiro frontal y trasero de 20</text>
+            <text x="213" y="150">F3 · Puertas batientes 18 · Juntas 2</text>
+            <text x="213" y="171">F1 · Trasera 18</text>
+            <text x="213" y="205">F2 · Piso 18</text>
+            <text x="213" y="228">G · Zócalo 80 · Frente y dorso 20 · Lados 30</text>
             <text x="82" y="263">Sala</text><text x="148" y="263">Cocina</text>
           </g>
         </svg>
-        <h3>Montaje</h3>
-        <p><b>Techo: 2380.</b> Cuerpo 2350 + remate 20 = 2370. Holgura prevista: 10 arriba. Centrar el remate a 5 de cada cara.</p>
-        <p><b>Tramos:</b> superior 998, medio 970, inferior 402. Uniones a 1372 y 402 del piso. La repisa inferior sirve de tapa y completa los 420 de la base.</p>
-        <p><b>Muro:</b> guardaescobas de 80 de alto, saliente aprox. 10. Tapeta a 85 del piso, con 5 de luz. Salida total desde el muro ≈770. Zócalo a 30 de cada costado.</p>
-        <p><b>Instalar anclaje antivuelco.</b></p>
+        <p class="small">Techo 2380 · Cuerpo 2350 + remate 20 · Luz superior 10<br>
+          Remate: retiro 5 por cara · Tramos: 998 / 970 / 402<br>
+          Uniones a 1372 y 402 del piso · Salida del muro ≈770<br>
+          Guardaescobas 80 × ≈10 · Tapeta desde 85 · Luz 5</p>
       </div>
     </div>
   </section>

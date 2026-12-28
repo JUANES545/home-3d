@@ -20,7 +20,7 @@ byId('csv').onclick=()=>{
   const lines=['Código;Pieza;Cantidad;Largo mm;Fondo o ancho mm;Espesor o alto mm;Estado'];
   for(const [id,items] of sorted){
     const p=items[0];
-    const status=p.kind==='plinth'?'Volumen armado, no cortar macizo':p.kind==='scribe'?'Ajustar en sitio':'Medida terminada para cotizar';
+    const status=id==='F3'?'Sin tiradores. Herrajes para 2 puertas por separado':p.kind==='plinth'?'Conjunto armado':p.kind==='scribe'?'Medida aproximada':'Medida final para cotización';
     lines.push([id,p.name,items.length,...dimensions(p),status].join(';'));
   }
   const link=document.createElement('a');
@@ -35,6 +35,11 @@ function elevation(){
   for(const p of parts){
     const fill=p.kind==='slat'?'#b38552':p.kind==='plinth'?'#634939':p.kind==='base'?'#ebd2ae':'#cfaa77';
     svg+=`<rect x="${p.x}" y="${2370-p.y-p.h}" width="${p.w}" height="${p.h}" fill="${fill}"/>`;
+    if(p.id==='F3'){
+      const hinge=p.x<380?p.x:p.x+p.w;
+      const free=p.x*2+p.w-hinge,top=2370-p.y-p.h;
+      svg+=`<path d="M${free} ${top}L${hinge} ${top+p.h/2}L${free} ${top+p.h}" stroke="#674f37" stroke-dasharray="12 9" fill="none"/>`;
+    }
   }
   svg+='<path fill="none" d="M0 -40V-95M760 -40V-95M0 -68H760M-60 0H-100M-60 2370H-100M-80 0V2370"/>';
   svg+='<g font-size="47" text-anchor="middle" stroke="none" fill="#153e33"><text x="380" y="-84">760</text><text transform="translate(-101 1185) rotate(-90)">2370</text>';
@@ -76,19 +81,29 @@ function viewer(T){
     scene.add(mesh);return mesh;
   });
   let yaw,pitch,zoom,mode,selected,drag,frame;
+  let doorsOpen=false;
   const views=[...document.querySelectorAll('[data-view]')];
   const rows=[...document.querySelectorAll('[data-id]')];
   function render(){
     frame=0;
     const W=stage.clientWidth,H=stage.clientHeight;
     if(!W||!H)return;
-    const split=mode==='split',span=Math.max(split?3250:2880,1350*H/W)/zoom;
+    const split=mode==='split',storage=mode==='storage';
+    const span=(storage?Math.max(960,1100*H/W):Math.max(split?3250:2880,1350*H/W))/zoom;
     camera.top=span/2;camera.bottom=-span/2;camera.right=span*W/H/2;camera.left=-camera.right;
     camera.position.set(7000*Math.cos(pitch)*Math.sin(yaw),7000*Math.sin(pitch),7000*Math.cos(pitch)*Math.cos(yaw));
-    camera.lookAt(0,0,0);camera.updateProjectionMatrix();
+    if(storage)camera.position.y-=975;
+    camera.lookAt(0,storage?-975:0,0);camera.updateProjectionMatrix();
     for(const mesh of meshes){
       const p=mesh.userData;
       mesh.position.set(p.x+p.w/2-380,p.y+p.h/2-1185+(split?(1-p.module)*155:0),75-p.z-p.d/2);
+      if(p.id==='F3'){
+        // Pivot at the outer front edge, keeping both leaves inside the body width.
+        const side=p.x<380?-1:1;
+        mesh.rotation.y=doorsOpen?side*T.MathUtils.degToRad(80):0;
+        const offset=new T.Vector3(-side*p.w/2,0,-p.d/2);
+        mesh.position.sub(offset).add(offset.applyQuaternion(mesh.quaternion));
+      }
       const faded=selected&&p.id!==selected;
       mesh.material.color.set(p.id===selected?0x00796a:colors[p.kind]);
       mesh.material.transparent=!!faded;mesh.material.opacity=faded ? .13 : 1;mesh.material.depthWrite=!faded;
@@ -106,7 +121,7 @@ function viewer(T){
       const tick=vertical?'m-4 0h8':'m0 -4v8';
       overlay.insertAdjacentHTML('beforeend',`<path stroke="#194639" fill="none" d="M${x} ${y}L${u} ${v}M${x} ${y}${tick}M${u} ${v}${tick}"/><g transform="translate(${cx} ${cy}) rotate(${vertical?-90:0})"><rect x="-23" y="-10" width="46" height="20" fill="#eeeae1"/><text fill="#17483b" text-anchor="middle" font-size="14" font-weight="600" y="5">${value}</text></g>`);
     }
-    if(mode==='free'||zoom!==1)return;
+    if(storage||mode==='free'||zoom!==1)return;
     if(split){
       for(const [start,end] of [[1527,2525],[402,1372],[-155,247]])
         dimension(point(906,start,0),point(906,end,0),end-start,true);
@@ -127,24 +142,29 @@ function viewer(T){
     }
     const items=groups.get(id);
     byId('hint').textContent=items?`${id} · ${items[0].name} · ${items.length} ud. · ${measurements(items[0])} mm`:
-      mode==='split'?'Tramos: 998 + 970 + 402 mm. Los espacios de separación son ilustrativos.':'Arrastra para girar. Toca una pieza para identificarla.';
+      mode==='split'?'Tramos: 998 + 970 + 402 mm':doorsOpen?'Interior sin herrajes: 724 × 304 × 114 mm':'Arrastra para girar · Toca una pieza para ver sus medidas';
     update();
   }
   function view(name){
     mode=name;zoom=1;
-    yaw=({iso:.55,front:0,back:Math.PI,side:Math.PI/2,split:.45})[name];
-    pitch=(name==='iso'||name==='split') ? .14 : 0;
+    yaw=({iso:.55,front:0,back:Math.PI,side:Math.PI/2,split:.45,storage:.24})[name];
+    pitch=(name==='iso'||name==='split'||name==='storage') ? .14 : 0;
     for(const b of views)b.setAttribute('aria-pressed',b.dataset.view===mode);
     highlight(null);
   }
   for(const b of views)b.onclick=()=>view(b.dataset.view);
+  byId('doors').onclick=()=>{
+    doorsOpen=!doorsOpen;
+    byId('doors').textContent=doorsOpen?'Cerrar puertas':'Abrir puertas';
+    view(doorsOpen?'storage':'iso');
+  };
   for(const b of rows)b.onclick=()=>{
     highlight(selected===b.dataset.id?null:b.dataset.id);
     if(stage.getBoundingClientRect().bottom<120)stage.scrollIntoView({block:'center'});
   };
   function turn(dx,dy){
     yaw+=dx;pitch=T.MathUtils.clamp(pitch+dy,-1.45,1.45);
-    if(mode!=='split'){
+    if(mode!=='split'&&mode!=='storage'){
       mode='free';for(const b of views)b.setAttribute('aria-pressed','false');
     }
     update();
