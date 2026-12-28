@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+:root{font:16px/1.46 "Segoe UI",Arial,sans-serif;color:#233932;background:#fafaf7;font-variant-numeric:tabular-nums}
+body{margin:0}
+main{max-width:1230px;margin:auto;padding:24px clamp(12px,3vw,42px) 46px}
+header,.views,.zoom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+h1,h2,h3,p{margin:0 0 10px}
+h1,h2{font:normal clamp(30px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-.025em}
+h2{font-size:29px}h3{font-size:18px;margin-top:20px}
+p{color:#44594f}header p,.small,#hint{font-size:14px}
+button{font:inherit;color:inherit;border:1px solid #afbbb3;border-radius:5px;background:white;min-height:44px;padding:6px 12px;cursor:pointer}
+button:hover{background:#e0ede7}button:focus-visible,canvas:focus-visible{outline:3px solid #a94308;outline-offset:2px}
+button[aria-pressed=true],#print{background:#164e40;color:white;border-color:#164e40}
+.brief{background:#e2ede6;padding:13px 16px;margin:14px 0 24px;color:#193c33}
+.sheet,.drawing{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);align-items:start}
+section,.drawing>div{min-width:0}
+.model{position:sticky;top:12px}
+.views{justify-content:center;margin-bottom:8px}
+.views button{flex:auto;font-size:14px;padding:6px 8px}
+#stage{position:relative;background:#eeeae1;height:clamp(400px,74vh,870px);overflow:hidden}
+canvas,#dimensions{position:absolute;inset:0;width:100%;height:100%}
+canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#dimensions{pointer-events:none}
+.zoom{position:absolute;bottom:10px;right:10px}
+.zoom button{min-width:44px}
+#hint{padding:10px 0;color:#164e40;font-weight:600;min-height:60px}
+.scroll{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid #d7ded7}
+th{background:#e2ede6;color:#18382e;font-weight:600}
+td:last-child,th:last-child{white-space:nowrap;text-align:right}
+td:nth-child(2){text-align:center}
+#cutRows td:first-child{padding:0}
+#cutRows button{text-align:left;width:100%;border:0;background:transparent;padding:5px 7px}
+#cutRows b{display:inline-block;min-width:28px;color:#175749}
+#cutRows tr:hover,#cutRows tr.active{background:#f1e1c6}
+#cutRows button[aria-pressed=true]{color:#20372e}
+.plans,footer{border-top:2px solid #31594b;padding-top:22px;margin-top:32px}
+.drawing{grid-template-columns: minmax(285px, .8fr) minmax(440px,1.2fr)}
+.drawing svg{display:block;width:100%;height:auto}
+#front{max-width:420px;margin:14px auto}
+footer p{max-width:95ch}
+@media(max-width:850px){
+  .sheet,.drawing{grid-template-columns:1fr}.model{position:static}
+  #stage{height:clamp(405px,62svh,620px)}
+  table{font-size:14px}td,th{padding:6px 4px}
+  .views{gap:3px}.views button{font-size:13px;padding:4px}
+  #hint{min-height:0}.brief{margin-bottom:16px}
+}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  :root{background:white;font:10pt/1.28 Arial,sans-serif;color:#172f27;print-color-adjust:exact}
+  main{padding:0}h1{font-size:22pt}h2{font-size:16pt}h3{font-size:11pt;margin-top:10px}
+  p,.small,header p{font-size:9pt;margin-bottom:6px}
+  .model,#print,#csv,.cuts>p:first-of-type{display:none}
+  .sheet{display:block}.plans{break-before:page;margin:0;border:none;padding:0}
+  .drawing{grid-template-columns:35% 63%;gap:2%}
+  .scroll{overflow:visible;margin:6px 0}
+  table,#cutRows button{font-size:9pt;min-height:0;padding:0}
+  #cutRows td:first-child,th,td{padding:5px}
+  #levels td,.drawing th{font-size:8pt;padding:3px}
+  #cutRows tr.active{background:transparent}
+  .brief{margin:8px 0;padding:8px}footer{margin-top:10px;padding-top:10px}
+  tr,footer{break-inside:avoid}
+}

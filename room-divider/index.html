@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería A · Separador | Cotización de carpintería</title>
+<link rel="stylesheet" href="workshop.css">
+<main>
+  <header>
+    <div><h1>Separador Galería A</h1><p>Ficha de cotización · Revisión 01 · Todas las medidas en mm</p></div>
+    <button id="print">Imprimir / Guardar PDF</button>
+  </header>
+  <p class="brief"><b>760 ancho × 2370 alto × 150 fondo</b> · Acabado de referencia: roble arena. Muro a la izquierda visto desde la sala.</p>
+  <div class="sheet">
+    <section class="model">
+      <div class="views" aria-label="Vista del separador" role="group">
+        <button data-view="iso" aria-pressed="true">3D</button>
+        <button data-view="front">Frente</button>
+        <button data-view="back">Dorso</button>
+        <button data-view="side">Perfil</button>
+        <button data-view="split">Por tramos</button>
+      </div>
+      <div id="stage">
+        <canvas tabindex="0" aria-label="Separador. Flechas para girar, más y menos para ampliar, Inicio para volver al conjunto."></canvas>
+        <svg id="dimensions" aria-hidden="true"></svg>
+        <div class="zoom"><button id="minus" aria-label="Alejar">−</button><button id="plus" aria-label="Acercar">+</button><button id="reset">Ajustar</button></div>
+      </div>
+      <p id="hint" role="status">Arrastra para girar. Toca una pieza para identificarla.</p>
+    </section>
+    <section class="cuts">
+      <h2>Despiece para cotizar</h2>
+      <p>Largo × fondo o ancho × espesor terminado. Selecciona una fila para localizar sus piezas en el modelo.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Pieza</th><th>Ud.</th><th>Medida en mm</th></tr></thead>
+        <tbody id="cutRows"></tbody>
+      </table></div>
+      <p class="small">C incluye la tapa de la base. G es el volumen de un zócalo armado, no un corte macizo. H se ajusta al muro. El taller debe descontar cantos y uniones.</p>
+      <button id="csv">Descargar despiece CSV</button>
+    </section>
+  </div>
+  <section class="plans">
+    <h2>Alzado y ubicación de las piezas</h2>
+    <div class="drawing">
+      <svg id="front" viewBox="0 0 1260 2640" role="img" aria-label="Alzado frontal acotado. Alturas desde el piso a la derecha, luces interiores en cada nicho."></svg>
+      <div>
+        <h3>Cuatro niveles, de arriba abajo</h3>
+        <p>X se mide desde el canto izquierdo del cuerpo, sin tapeta, hasta el borde izquierdo de cada pieza. Alturas desde piso terminado hasta la cara superior de la repisa.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Nivel</th><th>Altura</th><th>Libre</th><th>X tabique</th><th>X de los tres listones</th></tr></thead>
+          <tbody id="levels"></tbody>
+        </table></div>
+        <p>Listones de 19 de frente × 30 de fondo, a 117 de la cara de sala y 3 del dorso. Entre listones quedan 31 libres.</p>
+        <h3>Base · sección lateral</h3>
+        <svg class="base" viewBox="0 0 530 268" role="img" aria-label="Sección de la base: zócalo de 80, caja de 322 y tapa de 18. Altura visible 420.">
+          <g fill="#dcb786" stroke="#674f37" stroke-width="1">
+            <path d="M82 34h75v9H82zM82 44h9v159h-9zM148 43h9v161h-9zM91 195h57v9H91z"/>
+            <path fill="#95734d" d="M92 204h55v40H92z"/>
+          </g>
+          <g fill="none" stroke="currentColor">
+            <path d="M24 244H510M62 34v210M55 34h14m-14 210h14M82 26v-9m75 9v-9M82 22h75"/>
+            <path d="M158 38h45M158 118h45M158 200h45M148 223h55"/>
+          </g>
+          <g fill="currentColor" font-size="14">
+            <text x="120" y="15" text-anchor="middle">150</text><text x="27" y="144">420</text>
+            <text x="213" y="43">C · Tapa de 18, incluida en tramo medio</text>
+            <text x="213" y="99">Caja de 322 · interior útil antes de herrajes:</text>
+            <text x="213" y="123">724 ancho × 304 alto × 114 fondo</text>
+            <text x="213" y="150">F3 · Frentes de 18, juntas de 2</text>
+            <text x="213" y="171">F1 · Trasera de 18 hacia la cocina</text>
+            <text x="213" y="205">F2 · Piso de 18 entre caras</text>
+            <text x="213" y="228">G · Zócalo de 80, retiro frontal y trasero de 20</text>
+            <text x="82" y="263">Sala</text><text x="148" y="263">Cocina</text>
+          </g>
+        </svg>
+        <h3>Encaje y montaje</h3>
+        <p><b>Techo: 2380.</b> Cuerpo de 2350 + remate de 20 = 2370. Quedan 10 nominales arriba. Remate centrado, con 5 de retiro por cara.</p>
+        <p><b>Tramos:</b> superior 998, medio 970, inferior 402. Uniones a 1372 y 402 sobre el piso. La base visible de 420 incluye la última repisa, no una segunda tapa.</p>
+        <p><b>Muro:</b> guardaescobas de 80 de alto y saliente estimado de 10. Tapeta desde 85, con 5 de luz. Salida total desde el muro ≈770. Zócalo retirado 30 por lado.</p>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <h2>Antes de fabricar</h2>
+    <p><b>Para cotizar, no para ordenar cortes definitivos.</b> Confirmar altura mínima en ambos lados y en tres puntos, plomo, saliente del guardaescobas y retiro de la repisa existente que interfiere. Validar apertura de los frentes con solo 114 de fondo útil.</p>
+    <p>Solicitar material y acabado, cantos, herrajes, zócalo, transporte, montaje vertical por tramos y anclaje antivuelco por separado. No usar como mueble exento. El instalador debe verificar el soporte y las instalaciones ocultas. No anclar solo a la tapeta ni al cielo falso.</p>
+    <p>Opcional aparte: iluminación cálida de nichos, tramos de 280, 260, 230 y 470. Definir perfil, fuente y paso de cables antes de mecanizar.</p>
+  </footer>
+  <noscript>Activa JavaScript para cargar las piezas, el alzado y el modelo.</noscript>
+</main>
+<script src="parts.js"></script>
+<script src="../three.min.js"></script>
+<script src="workshop.js"></script>
+</html>
