@@ -32,11 +32,10 @@ summary{cursor:pointer;font-weight:600;padding:12px 0} a{color:#215646}</style>
 <label><input id="entryLight" type="checkbox" checked>Aplique de la entrada</label>
 <p>Nexete Wi-Fi doble. Una placa con dos botones táctiles independientes, sin módulo adicional. Requiere neutro, alimentación común de 110–125 V y control desde un solo punto. Confirmar espacio en la caja.</p>
 <p>Forma y luz ilustrativas, no una medición de brillo. Centros estimados a 219 cm del piso, 19 cm bajo el techo.</p>
+<h2>Cestas Glenmal · Brillante</h2>
+<p>Diámetros de izquierda a derecha: 20, 30 y 25 cm.</p>
 <h2>BrightRow · Repisa de 200 cm</h2>
 <div id="brightOptions">
-<label for="lakeSize">Decoración sobre el sofá</label>
-<select id="lakeSize"><option value="woven">Minka y corcho · 38 + 19 cm</option><option value="large">Comparar · Lago grande</option><option value="small">Comparar · Lago pequeño</option></select>
-<p>Disco tejido beige y dos de corcho. En Homecenter: $94.800 COP de referencia, sin envío ni fijaciones.</p>
 <label><input id="slideDoor" type="checkbox">Deslizar puerta a la derecha</label>
 <p>BrightRow · ancho × alto × fondo<br>Exterior: 40,5 × 34 × 14 cm<br>Interior: 38 × 29,5 × 12,5 cm</p>
 <p>Base al ras de la repisa a 131 cm del piso. Fijar el gabinete al muro. Ajustar el paso oculto al cable y a las rejillas reales antes de cortar la tabla.</p>
@@ -281,12 +280,40 @@ function start(){
  // Approximate locations from the frontal photograph, not drilling coordinates.
  const equipment=group(rear);
  for(const z of [-4,14])block(rear,back-1,137,z,1,8,12,outlet);
- const longWall=group(rear),fiberWall=group(longWall);
- const corkTone=mat('#b98958'),strawTone=mat('#d6b47d'),fiberLine=mat('#ad864e');
- for(const [z,y,r] of [[-97,158,19],[-126,149,9.5],[-69,169,9.5]]){
-   mesh(fiberWall,new T.CylinderGeometry(r,r,r>10?.5:1,72),r>10?strawTone:corkTone,r>10?257.75:257.5,y,z).rotation.z=Math.PI/2;
-   if(r>10)for(let n=1;n<=18;n++)
-     mesh(fiberWall,new T.TorusGeometry(n,.14,5,72),fiberLine,257.4,y,z).rotation.y=-Math.PI/2;
+ const longWall=group(rear);
+ const weave=document.createElement('canvas');weave.width=weave.height=512;
+ const thread=weave.getContext('2d');
+ thread.fillStyle='#a47044';thread.fillRect(0,0,512,512);thread.translate(256,256);
+ const turnAngle=2*Math.PI;
+ thread.beginPath();
+ for(let i=0;i<=20*180;i++){
+   const a=i*turnAngle/180,r=13*i/180;
+   thread.lineTo(r*Math.cos(a),r*Math.sin(a));
+ }
+ for(const [width,color] of [[12,'#bd8853'],[9,'#d9ac74'],[5,'#e5c18e'],[2,'#fff9e9']]){
+   thread.lineWidth=width;thread.strokeStyle=color;thread.stroke();
+ }
+ thread.lineWidth=3.5;thread.lineCap='round';
+ for(let i=0;i<48;i++){
+   thread.rotate(turnAngle/48);thread.beginPath();
+   for(let j=i%4===0?1:i%2===0?5:10;j<20;j++){
+     const r=13*(j+(i+1)/48);
+     thread.moveTo(r-5,-1);thread.lineTo(r+5,1);
+   }
+   thread.stroke();
+ }
+ const weaveMap=new T.CanvasTexture(weave);weaveMap.colorSpace=T.SRGBColorSpace;
+ const basketMat=mat('white',weaveMap),rimMat=mat('#c6925c');
+ basketMat.side=T.DoubleSide;
+ // Map the coiled weave across the shallow bowl, including its raised edge.
+ const bowl=new T.LatheGeometry([[0,0],[.55,.015],[.78,.05],[.9,.11],[.97,.2],[1,.24]].map(([r,h])=>new T.Vector2(r,h)),96);
+ const {position:bowlPos,uv:bowlUV}=bowl.attributes;
+ for(let i=0;i<bowlPos.count;i++)bowlUV.setXY(i,.5+bowlPos.getX(i)/2,.5+bowlPos.getZ(i)/2);
+ for(const [z,y,r] of [[-127,149,10],[-97,160,15],[-65,172,12.5]]){
+   const inner=r-.35;
+   const basket=mesh(longWall,bowl,basketMat,back-.2,y,z);
+   basket.scale.setScalar(inner);basket.rotation.z=Math.PI/2;
+   mesh(longWall,new T.TorusGeometry(inner,.35,8,96),rimMat,back-.2-inner*.24,y,z).rotation.y=-Math.PI/2;
  }
  // Continuous front edge with a concealed vent and cable opening below BrightRow.
  block(longWall,243.2,129.1,-53,6.3,1.9,200,oak);
@@ -318,7 +345,7 @@ function start(){
  const caneTex=new T.CanvasTexture(caneTile);caneTex.colorSpace=T.SRGBColorSpace;
  caneTex.wrapS=caneTex.wrapT=T.RepeatWrapping;caneTex.repeat.set(19,14);
  mesh(wovenDoor,new T.PlaneGeometry(35.5,27),mat('white',caneTex),244.6,150,5).rotation.y=-Math.PI/2;
- // Original landscape study to compare the two framed sizes.
+ // Landscape on the TV.
  const lakeCanvas=document.createElement('canvas');lakeCanvas.width=1024;lakeCanvas.height=512;
  const lake=lakeCanvas.getContext('2d');
  const fog=lake.createLinearGradient(0,0,0,270);
@@ -342,12 +369,6 @@ function start(){
    lake.fillStyle=i%2?'#fff3d444':'#25484722';lake.fillRect(ripple()*1024,272+ripple()*240,ripple()*85,.9);
  }
  const lakeTexture=new T.CanvasTexture(lakeCanvas);lakeTexture.colorSpace=T.SRGBColorSpace;
- const lakeArt=group(longWall);
- for(const [w,h] of [[101.6,50.8],[60.96,40.64]]){
-   const frameGroup=group(lakeArt);
-   block(frameGroup,255,134,-96,3,h,w,oak);
-   mesh(frameGroup,new T.PlaneGeometry(w-2.4,h-2.4),mat('white',lakeTexture),254.9,134+h/2,-96).rotation.y=-Math.PI/2;
- }
  const trailingPot=group(longWall);
  trailingPot.position.z=9;
  mesh(trailingPot,new T.CylinderGeometry(4.5,3,8,24),clay,249,135,-40);
@@ -692,7 +713,7 @@ function start(){
  let angle,pitch,zoom,mode,exploded,W,H,frame;
  const buttons=[...document.querySelectorAll('nav button')];
  $('route').onclick=()=>{preset(4);angle=-90;zoom=1.25;$('measure').checked=false;$('routeKey').hidden=false;update()};
- for(const id of ['mirror','archMirror','lakeSize','slideDoor'])$(id).onchange=()=>{
+ for(const id of ['mirror','archMirror','slideDoor'])$(id).onchange=()=>{
    if(id==='slideDoor')$('openBox').checked=$('platesOnly').checked=false;
    preset(11);
  };
@@ -708,7 +729,7 @@ function start(){
    parts.forEach((p,j)=>p.position.y=exploded?(1-j)*21:0);
    $('note').textContent=['La sala está a escala. La cocina se modeló a partir de las fotos.','Vista aproximada desde el asiento central.','Barra en L, lavaplatos, estufa y nevera. Medidas estimadas.','Modelo aislado para revisar los nichos.','Las cotas de la sala van de borde a borde al nivel del piso.','Separación conceptual, sin fijaciones.','Lavadora y lavadero al fondo del pasillo. Distribución aproximada.','Vista hacia el separador desde la cocina.','Pared de ≈134 cm. Mesón de 102 cm de ancho (altura y fondo estimados: 85 y 41 cm). Caneca cerrada: 27 cm de frente, 37 de fondo y 38 de alto.'][i];
    if(i===4)$('measure').checked=true;
-   if(i===11)$('note').textContent='Tomas estimadas. Fijar la repisa, las láminas y la planta de forma segura y comprobar el espacio sobre el sofá.';
+   if(i===11)$('note').textContent='Tomas estimadas. Fijar la repisa, las cestas y la planta de forma segura y comprobar el espacio sobre el sofá.';
    if(i===10){
      $('note').textContent='Ventilador a la izquierda, orientado al sofá.';
    }
@@ -753,9 +774,6 @@ function start(){
    rear.visible=inside||top||Math.sin(a)<-.05;sofa.visible=!inside||mode!==1;ceiling.visible=inside;
    kitchen.visible=inside||top||Math.cos(a)<.23;
    beam.visible=inside;
-   fiberWall.visible=$('lakeSize').value==='woven';
-   lakeArt.visible=!fiberWall.visible;
-   lakeArt.children.forEach((g,i)=>g.visible=i===($('lakeSize').value==='large'?0:1));
    wovenDoor.position.z=$('slideDoor').checked?37:0;
    archGlass.visible=$('archMirror').checked;tallGlass.visible=!archGlass.visible;
    washMat.opacity=Number($('shelfLight').value)/100;
