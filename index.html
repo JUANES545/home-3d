@@ -116,6 +116,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0} a{color:#215646}</style>
 <label>Intensidad LED <input id="dimmer" type="range" min="0" max="100" value="65" style="width:110px"></label>
 <label><input id="room" type="checkbox" checked>Entorno</label>
 <label><input id="amber" type="checkbox" checked>Marco TV · Amber Brown</label>
+<label><input id="botanical" type="checkbox" autocomplete="off">Cuadro botánico izquierdo</label>
 </div>
 <p id="note"></p>
 </div>
@@ -504,6 +505,29 @@ function start(){
  const column=(panelRight+far)/2;
  art('01-Palma-28x35.jpg',column,151.5,28,35,false);
  art('05-Cordillera-28x35.jpg',column,108.5,28,35,false);
+ function botanicalPrint(){
+   const paper=document.createElement('canvas');paper.width=420;paper.height=960;
+   const pen=paper.getContext('2d');
+   pen.fillStyle='#231f1b';pen.fillRect(0,0,420,960);
+   pen.fillStyle='#faf7ee';pen.fillRect(18,18,384,924);
+   const stem=new T.CubicBezierCurve(new T.Vector2(130,842),new T.Vector2(290,525),new T.Vector2(117,413),new T.Vector2(260,138));
+   pen.strokeStyle='#55664c';pen.lineWidth=5;
+   pen.beginPath();pen.moveTo(130,842);pen.bezierCurveTo(290,525,117,413,260,138);pen.stroke();
+   const greens=['#405943','#82936c','#597553','#a2a679'];
+   for(let i=2;i<=15;i++){
+     const t=i/16,{x,y}=stem.getPoint(t),l=120*Math.sin(Math.PI*(t*.88+.08));
+     for(const d of [-1,1]){
+       pen.save();pen.translate(x,y);pen.scale(d,1);pen.rotate(-.32-.48*t);
+       pen.fillStyle=greens[(i+(d===1?1:0))%4];
+       pen.beginPath();pen.moveTo(0,0);pen.bezierCurveTo(l*.28,-42,l*.74,-26,l,-18);
+       pen.quadraticCurveTo(l*.62,15,0,0);pen.fill();pen.restore();
+     }
+   }
+   const tex=new T.CanvasTexture(paper);tex.colorSpace=T.SRGBColorSpace;
+   const face=new T.MeshBasicMaterial({map:tex});
+   return block(tvWall,wallX,106,-17,2,48,21,[face,black,black,black,black,black]);
+ }
+ let botanicalFrame;
  block(ledge,-1,84,6,22,4,52,white);
  mesh(ledge,ball,grey,11,94,-7).scale.setScalar(6);
  // Estimated kitchen run, from laundry to breakfast bar, independent of the measured room.
@@ -811,6 +835,8 @@ function start(){
    decor.forEach(p=>p.visible=$('objects').checked);leds.forEach(p=>p.visible=$('lights').checked);
    buttons.forEach((el,i)=>el.setAttribute('aria-pressed',mode===i));
    tvFrame.material=$('amber').checked?amber:black;
+   if($('botanical').checked&&!botanicalFrame)botanicalFrame=botanicalPrint();
+   if(botanicalFrame)botanicalFrame.visible=$('botanical').checked;
    reflect();renderer.render(scene,cam);
    const svg=$('dims');svg.innerHTML='';
    if(mode===4&&full&&!$('routeKey').hidden){
