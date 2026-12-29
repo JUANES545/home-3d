@@ -33,16 +33,23 @@ summary{cursor:pointer;font-weight:600;padding:12px 0} a{color:#215646}</style>
 <p>Nexete Wi-Fi doble. Una placa con dos botones táctiles independientes, sin módulo adicional. Requiere neutro, alimentación común de 110–125 V y control desde un solo punto. Confirmar espacio en la caja.</p>
 <p>Forma y luz ilustrativas, no una medición de brillo. Centros estimados a 219 cm del piso, 19 cm bajo el techo.</p>
 <h2>Cestas Glenmal · Brillante</h2>
-<p>Diámetros de izquierda a derecha: 20, 30 y 25 cm.</p>
-<h2>BrightRow · Repisa de 200 cm</h2>
+<p>Arriba: Ø 30 cm. Abajo: Ø 25 cm a la izquierda y Ø 20 cm a la derecha.</p>
+<label for="shelfStyle">Repisa sobre el sofá</label>
+<select id="shelfStyle">
+<option value="bonaire">2 Bonaire de 100 cm</option>
+<option value="board">Tabla anterior de 200 cm</option>
+</select>
+<p id="bonaireInfo"><a href="https://www.homecenter.com.co/homecenter-co/product/3120194/repisa-flotante-multiusos-bonaire-melamina-color-madera-100x21x20-cm-homestyle/3120194/">Bonaire · Homecenter 3120194</a><br>Cada una: 100 ancho × 21 alto × 20 fondo (cm). Borde inferior a 110 cm del piso. Puede quedar poco espacio para la cabeza.</p>
+<p id="boardInfo" hidden>Tabla: 200 ancho × 1,9 alto × 13,8 fondo (cm). El gabinete sobresale 2 mm.</p>
+<p>Superficie a 131 cm del piso. Por verificar: paso de la canaleta y ventilación.</p>
+<h2>BrightRow · Anclaje independiente al muro</h2>
 <div id="brightOptions">
 <label><input id="slideDoor" type="checkbox">Deslizar puerta a la derecha</label>
 <p>BrightRow · ancho × alto × fondo<br>Exterior: 40,5 × 34 × 14 cm<br>Interior: 38 × 29,5 × 12,5 cm</p>
-<p>Base al ras de la repisa a 131 cm del piso. Fijar el gabinete al muro. Ajustar el paso oculto al cable y a las rejillas reales antes de cortar la tabla.</p>
+<p>Base a 131 cm, sobre el lado derecho.</p>
 </div>
 <label><input id="archMirror" type="checkbox" checked>Espejo en arco · 50 × 160 cm</label>
 <label>LED de repisa <input id="shelfLight" type="range" min="0" max="100" value="0" style="width:95px"></label>
-<p>El gabinete sobresale 2 mm respecto a la tabla de 13,8 cm. El cable baja por detrás a la canaleta.</p>
 <label><input id="openBox" type="checkbox">Ver equipos sin gabinete</label>
 <label><input id="platesOnly" type="checkbox">Ver solo las tomas</label>
 <label><input id="mirror" type="checkbox" checked>Mostrar espejo</label>
@@ -281,45 +288,45 @@ function start(){
  const equipment=group(rear);
  for(const z of [-4,14])block(rear,back-1,137,z,1,8,12,outlet);
  const longWall=group(rear);
- const weave=document.createElement('canvas');weave.width=weave.height=512;
- const thread=weave.getContext('2d');
- thread.fillStyle='#a47044';thread.fillRect(0,0,512,512);thread.translate(256,256);
- const turnAngle=2*Math.PI;
- thread.beginPath();
- for(let i=0;i<=20*180;i++){
-   const a=i*turnAngle/180,r=13*i/180;
-   thread.lineTo(r*Math.cos(a),r*Math.sin(a));
+ const basketLoader=new T.TextureLoader().setPath('baskets/');
+ const basketSide=mat('#c6925c');
+ for(const [z,y,d] of [[-101,177.1,30],[-110,149,25],[-86,154,20]]){
+   const r=d/2,depth=r*.24;
+   const tex=basketLoader.load(`glenmal-${d}.png`,update,undefined,error=>{
+     console.error(error);
+     $('err').textContent='No se pudo cargar una cesta. Recarga la página.';
+     $('err').hidden=false;
+   });
+   tex.colorSpace=T.SRGBColorSpace;
+   mesh(longWall,new T.CylinderGeometry(r-.15,r*.76,depth,80),basketSide,back-depth/2,y,z).rotation.z=Math.PI/2;
+   mesh(longWall,new T.TorusGeometry(r-.15,.15,8,80),basketSide,back-depth,y,z).rotation.y=-Math.PI/2;
+   const face=new T.MeshBasicMaterial({map:tex,alphaTest:.5,toneMapped:false});
+   mesh(longWall,new T.PlaneGeometry(d,d),face,back-depth-.17,y,z).rotation.y=-Math.PI/2;
  }
- for(const [width,color] of [[12,'#bd8853'],[9,'#d9ac74'],[5,'#e5c18e'],[2,'#fff9e9']]){
-   thread.lineWidth=width;thread.strokeStyle=color;thread.stroke();
- }
- thread.lineWidth=3.5;thread.lineCap='round';
- for(let i=0;i<48;i++){
-   thread.rotate(turnAngle/48);thread.beginPath();
-   for(let j=i%4===0?1:i%2===0?5:10;j<20;j++){
-     const r=13*(j+(i+1)/48);
-     thread.moveTo(r-5,-1);thread.lineTo(r+5,1);
-   }
-   thread.stroke();
- }
- const weaveMap=new T.CanvasTexture(weave);weaveMap.colorSpace=T.SRGBColorSpace;
- const basketMat=mat('white',weaveMap),rimMat=mat('#c6925c');
- basketMat.side=T.DoubleSide;
- // Map the coiled weave across the shallow bowl, including its raised edge.
- const bowl=new T.LatheGeometry([[0,0],[.55,.015],[.78,.05],[.9,.11],[.97,.2],[1,.24]].map(([r,h])=>new T.Vector2(r,h)),96);
- const {position:bowlPos,uv:bowlUV}=bowl.attributes;
- for(let i=0;i<bowlPos.count;i++)bowlUV.setXY(i,.5+bowlPos.getX(i)/2,.5+bowlPos.getZ(i)/2);
- for(const [z,y,r] of [[-127,149,10],[-97,160,15],[-65,172,12.5]]){
-   const inner=r-.35;
-   const basket=mesh(longWall,bowl,basketMat,back-.2,y,z);
-   basket.scale.setScalar(inner);basket.rotation.z=Math.PI/2;
-   mesh(longWall,new T.TorusGeometry(inner,.35,8,96),rimMat,back-.2-inner*.24,y,z).rotation.y=-Math.PI/2;
- }
+ const board=group(longWall),bonaire=group(longWall);
  // Continuous front edge with a concealed vent and cable opening below BrightRow.
- block(longWall,243.2,129.1,-53,6.3,1.9,200,oak);
- block(longWall,254,129.1,-53,3,1.9,200,oak);
- block(longWall,249.5,129.1,-80.5,4.5,1.9,145,oak);
- block(longWall,249.5,129.1,32.5,4.5,1.9,29,oak);
+ block(board,243.2,129.1,-53,6.3,1.9,200,oak);
+ block(board,254,129.1,-53,3,1.9,200,oak);
+ block(board,249.5,129.1,-80.5,4.5,1.9,145,oak);
+ block(board,249.5,129.1,32.5,4.5,1.9,29,oak);
+ // Local x runs from the rounded front to the cable chase, z from left to right.
+ const shelfShape=new T.Shape();
+ shelfShape.moveTo(20,0);shelfShape.lineTo(2,0);shelfShape.quadraticCurveTo(0,0,0,-2);
+ shelfShape.lineTo(0,-98);shelfShape.quadraticCurveTo(0,-100,2,-100);
+ shelfShape.lineTo(20,-100);shelfShape.closePath();
+ const shelfPanel=new T.ExtrudeGeometry(shelfShape,{depth:1.5,bevelEnabled:false});
+ const {position:shelfPos,uv:shelfUV}=shelfPanel.attributes;
+ for(let i=0;i<shelfPos.count;i++)shelfUV.setXY(i,shelfPos.getX(i)/20,-shelfPos.getY(i)/100);
+ const lightWood=mat('#deb98c',map),shelfWhite=mat('#fffefa');
+ const rod=new T.CylinderGeometry(.9,.9,18,24);
+ for(const left of [-153,-53]){
+   const unit=group(bonaire);
+   unit.position.set(depth-20,110,left);
+   for(const y of [0,19.5])mesh(unit,shelfPanel,lightWood,0,y,0).rotation.x=-Math.PI/2;
+   for(const x of [2.5,10,17.5])mesh(unit,rod,lightWood,x,10.5,2.5);
+   for(const z of [39,89.5])block(unit,1.5,1.5,z,18.5,18,1.5,lightWood);
+   block(unit,.1,1.5,64.25,1.4,18,52,shelfWhite);
+ }
  // BrightRow: use the assembled-product diagram, not the inconsistent catalog row.
  const brightBox=group(longWall),wovenDoor=group(brightBox);
  brightBox.position.y=-2;
@@ -386,7 +393,8 @@ function start(){
  for(const n of [0,.08,.92,1])edgeFade.addColorStop(n,n===0||n===1?'transparent':'black');
  washCtx.globalCompositeOperation='destination-in';washCtx.fillStyle=edgeFade;washCtx.fillRect(0,0,512,128);
  const washMat=new T.MeshBasicMaterial({map:new T.CanvasTexture(ledWash),transparent:true,depthWrite:false,blending:T.AdditiveBlending});
- mesh(longWall,new T.PlaneGeometry(216,37),washMat,256.9,110.6,-53).rotation.y=-Math.PI/2;
+ const shelfWash=mesh(longWall,new T.PlaneGeometry(216,37),washMat,256.9,0,-53);
+ shelfWash.rotation.y=-Math.PI/2;
  function device(p,x,y,z,d,h,w){
    block(p,x,y,z,d,h,w,black);
    for(let i=0;i<3;i++)block(p,x-.1,y+1,z-w/2+2+i,.15,.3,.5,leaf);
@@ -713,7 +721,7 @@ function start(){
  let angle,pitch,zoom,mode,exploded,W,H,frame;
  const buttons=[...document.querySelectorAll('nav button')];
  $('route').onclick=()=>{preset(4);angle=-90;zoom=1.25;$('measure').checked=false;$('routeKey').hidden=false;update()};
- for(const id of ['mirror','archMirror','slideDoor'])$(id).onchange=()=>{
+ for(const id of ['mirror','archMirror','slideDoor','shelfStyle'])$(id).onchange=()=>{
    if(id==='slideDoor')$('openBox').checked=$('platesOnly').checked=false;
    preset(11);
  };
@@ -776,6 +784,11 @@ function start(){
    beam.visible=inside;
    wovenDoor.position.z=$('slideDoor').checked?37:0;
    archGlass.visible=$('archMirror').checked;tallGlass.visible=!archGlass.visible;
+   const paired=$('shelfStyle').value==='bonaire';
+   bonaire.visible=paired;board.visible=!paired;
+   $('bonaireInfo').hidden=!paired;$('boardInfo').hidden=paired;
+   trailingPot.position.x=paired?-6.2:0;
+   shelfWash.position.y=(paired?110:129.1)-18.5;
    washMat.opacity=Number($('shelfLight').value)/100;
    equipment.visible=!$('platesOnly').checked;
    brightBox.visible=equipment.visible&&!$('openBox').checked;
