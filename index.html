@@ -27,29 +27,32 @@ summary{cursor:pointer;font-weight:600;padding:12px 0} a{color:#215646}</style>
 <div id="tools" hidden>
 <nav aria-label="Vistas"><button>Conjunto</button><button>Desde el sofá</button><button>Cocina</button><button>Detalle</button><button>Planta</button><button>Módulos</button><button>Lavado</button><button>Desde barra</button><button>Alacena</button><button>Encaje</button><button>Ventana</button><button>Pared del sofá</button></nav>
 <details><summary>Iluminación y pared del sofá</summary>
-<p>Par de apliques · 15 × 15 × 5 cm, 18 W y 1620 lm por unidad. Conexión directa, 120–277 V.</p>
+<p>Dos apliques LUXLUCIO de madera · 15 × 15 × 5 cm, 18 W y 1620 lm por unidad. Conexión directa, 120–277 V.</p>
 <label><input id="windowLight" type="checkbox" checked>Aplique de la ventana</label>
 <label><input id="entryLight" type="checkbox" checked>Aplique de la entrada</label>
-<p>Nexete Wi-Fi doble. Una placa con dos botones táctiles independientes, sin módulo adicional. Requiere neutro, alimentación común de 110–125 V y control desde un solo punto. Confirmar espacio en la caja.</p>
+<p>Opción: interruptor Nexete Wi-Fi doble. Una placa con dos botones táctiles independientes, sin módulo adicional. Requiere neutro, alimentación común de 110–125 V y control desde un solo punto. Confirmar espacio en la caja.</p>
 <p>Forma y luz ilustrativas, no una medición de brillo. Centros estimados a 219 cm del piso, 19 cm bajo el techo.</p>
 <h2>Cestas Glenmal · Brillante</h2>
 <p>Arriba: Ø 30 cm. Abajo: Ø 25 cm a la izquierda y Ø 20 cm a la derecha.</p>
 <label for="shelfStyle">Repisa sobre el sofá</label>
 <select id="shelfStyle">
-<option value="short">Flotante de 75 cm</option>
-<option value="board">Tabla anterior de 200 cm</option>
+<option value="none" selected>Sin repisa · por definir</option>
+<option value="short">Comparar · Flotante de 75 cm</option>
+<option value="board">Comparar · Tabla de 200 cm</option>
 </select>
+<div id="shelfOptions" hidden>
 <p id="shortInfo">A medida: 75 de largo × 15 de fondo × 1,9 de espesor (cm). <a href="https://www.homecenter.com.co/homecenter-co/product/309826/pino-cepillado-1x8-pulgadas-19x185cm-3962m-timbermac/309826/">Pino cepillado · Homecenter</a>. Corte, acabado mate y herrajes compatibles aparte.<br>Queda sobre unos 29 cm del extremo del sofá. Revisar el espacio para la cabeza al sentarse.</p>
 <p id="boardInfo" hidden>Tabla: 200 ancho × 1,9 alto × 13,8 fondo (cm). El gabinete sobresale 2 mm.</p>
 <p>Superficie a 131 cm del piso. Por verificar: paso de la canaleta y ventilación.</p>
+<label>LED de repisa <input id="shelfLight" type="range" min="0" max="100" value="0" style="width:95px"></label>
+</div>
 <h2>BrightRow · Anclaje independiente al muro</h2>
 <div id="brightOptions">
 <label><input id="slideDoor" type="checkbox">Deslizar puerta a la derecha</label>
 <p>BrightRow · ancho × alto × fondo<br>Exterior: 40,5 × 34 × 14 cm<br>Interior: 38 × 29,5 × 12,5 cm</p>
-<p>Base a 131 cm, sobre el lado derecho.</p>
+<p>Base a 131 cm del piso. Canaleta hasta el gabinete.</p>
 </div>
-<label><input id="archMirror" type="checkbox" checked>Espejo en arco · 50 × 160 cm</label>
-<label>LED de repisa <input id="shelfLight" type="range" min="0" max="100" value="0" style="width:95px"></label>
+<label><input id="archMirror" type="checkbox" checked>Espejo Verona en arco · 50 × 160 cm</label>
 <label><input id="openBox" type="checkbox">Ver equipos sin gabinete</label>
 <label><input id="platesOnly" type="checkbox">Ver solo las tomas</label>
 <label><input id="mirror" type="checkbox" checked>Mostrar espejo</label>
@@ -733,7 +736,7 @@ function start(){
    parts.forEach((p,j)=>p.position.y=exploded?(1-j)*21:0);
    $('note').textContent=['La sala está a escala. La cocina se modeló a partir de las fotos.','Vista aproximada desde el asiento central.','Barra en L, lavaplatos, estufa y nevera. Medidas estimadas.','Modelo aislado para revisar los nichos.','Las cotas de la sala van de borde a borde al nivel del piso.','Separación conceptual, sin fijaciones.','Lavadora y lavadero al fondo del pasillo. Distribución aproximada.','Vista hacia el separador desde la cocina.','Pared de ≈134 cm. Mesón de 102 cm de ancho (altura y fondo estimados: 85 y 41 cm). Caneca cerrada: 27 cm de frente, 37 de fondo y 38 de alto.'][i];
    if(i===4)$('measure').checked=true;
-   if(i===11)$('note').textContent='Tomas estimadas. Fijar la repisa, las cestas y la planta de forma segura y comprobar el espacio sobre el sofá.';
+   if(i===11)$('note').textContent='Tomas estimadas. BrightRow va fijado directamente al muro.';
    if(i===10){
      $('note').textContent='Ventilador a la izquierda, orientado al sofá.';
    }
@@ -780,13 +783,16 @@ function start(){
    beam.visible=inside;
    wovenDoor.position.z=$('slideDoor').checked?37:0;
    archGlass.visible=$('archMirror').checked;tallGlass.visible=!archGlass.visible;
-   const short=$('shelfStyle').value==='short';
-   shortShelf.visible=short;board.visible=!short;
-   $('shortInfo').hidden=!short;$('boardInfo').hidden=short;
+   const shelf=$('shelfStyle').value,short=shelf==='short',hasShelf=shelf!=='none';
+   shortShelf.visible=short;board.visible=shelf==='board';
+   $('shelfOptions').hidden=!hasShelf;
+   $('shortInfo').hidden=!short;$('boardInfo').hidden=!board.visible;
+   trailingPot.visible=hasShelf;
    trailingPot.position.set(short?-1.2:0,0,short?14.75:9);
    shelfWash.position.z=short?2.5:-53;
    shelfWash.scale.x=short?75:216;
-   washMat.opacity=Number($('shelfLight').value)/100;
+   shelfWash.visible=hasShelf;
+   washMat.opacity=hasShelf?Number($('shelfLight').value)/100:0;
    equipment.visible=!$('platesOnly').checked;
    brightBox.visible=equipment.visible&&!$('openBox').checked;
    for(const part of parts){part.scale.z=full?-1:1;part.position.z=full?5.5:0}
