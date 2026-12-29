@@ -443,10 +443,11 @@ function start(){
    rear.visible=true;
  }
  const ceiling=block(env,-345,roomHeight,(far+kitchenWall)/2,back+345,2,kitchenWall-far,white);ceiling.castShadow=false;
- const displayStart=tvWall.children.length;
+ const panelLeft=edge-48,panelRight=far+53.5,panelCount=11;
+ const panelSpan=panelLeft-panelRight,tvCenter=(panelLeft+panelRight)/2;
  // Arena CD 1201, in cm. The 2.3 total includes the estimated backing.
  const wallX=-1,panelDepth=2.3,panelFront=wallX+panelDepth,panelHeight=roomHeight-skirtHeight;
- const backing=.55,panelWidth=16,ribPitch=panelWidth/4,ribWidth=1.35,radius=.05;
+ const backing=.55,panelWidth=panelSpan/panelCount,ribPitch=panelWidth/4,ribWidth=1.35,radius=.05;
  const profile=new T.Shape();
  profile.moveTo(0,0);profile.lineTo(backing,0);
  for(let j=0;j<4;j++){
@@ -463,7 +464,17 @@ function start(){
  const {position:panelPos,uv:panelUV}=panel.attributes;
  for(let i=0;i<panelPos.count;i++)panelUV.setXY(i,panelPos.getY(i)/panelWidth,panelPos.getZ(i)/panelHeight);
  const arena=mat('#eee9e6',map);
- for(let j=0;j<12;j++)mesh(tvWall,panel,arena,wallX,skirtHeight,-125+(6-j)*panelWidth).rotation.x=-Math.PI/2;
+ for(let j=0;j<panelCount;j++)mesh(tvWall,panel,arena,wallX,skirtHeight,panelLeft-j*panelWidth).rotation.x=-Math.PI/2;
+ // Approximate opening center from the kitchen side and finished floor.
+ const tvOutlet=group(tvWall);
+ tvOutlet.position.set(panelFront,31,panelLeft-.46*panelSpan);
+ const plate=mat('#d4d5d4'),socketFace=mat('#e5e6e5');
+ block(tvOutlet,0,-3.55,0,.65,7.1,11.94,plate);
+ for(const z of [-2.45,2.45]){
+   block(tvOutlet,.65,-2.05,z,.12,4.1,3.9,socketFace);
+   for(const offset of [-.635,.635])block(tvOutlet,.77,.12,z+offset,.04,.8,.2,black);
+   mesh(tvOutlet,new T.CircleGeometry(.26,16),black,.82,-.76,z).rotation.y=Math.PI/2;
+ }
  const amber=mat('#ddc6a9',across);
  const printLoader=new T.TextureLoader().setPath('prints/');
  function art(file,z,y,w,h,onPanel=true){
@@ -480,19 +491,17 @@ function start(){
    face.rotation.y=Math.PI/2;face.castShadow=false;
    return border;
  }
- const tvFrame=art(null,-125,130,124,71);
- art('02-Colibri-30x20.jpg',-86,196,30,20);
- art('03-Cafe-30x20.jpg',-125,196,30,20);
- art('04-Monarca-30x20.jpg',-164,196,30,20);
+ const tvFrame=art(null,tvCenter,130,124,71);
+ art('02-Colibri-30x20.jpg',tvCenter+39,196,30,20);
+ art('03-Cafe-30x20.jpg',tvCenter,196,30,20);
+ art('04-Monarca-30x20.jpg',tvCenter-39,196,30,20);
  const duna=mat('#dfc6a6',across),lacquer=mat('#ffffff');
  const cabinet=group(tvWall);
- cabinet.position.x=panelFront+.3;
- block(cabinet,0,42,-125,28.2,33.5,150,lacquer);
- block(cabinet,0,75.5,-125,30,1.5,150,duna);
- for(let i=0;i<2;i++)block(cabinet,28.2,42.2,-87.5-i*75,1.8,33,74.6,lacquer);
- const tvCenter=-131.5+16;
- for(const piece of tvWall.children.slice(displayStart))piece.position.z+=tvCenter+125;
- const column=(tvCenter-96+far+7)/2;
+ cabinet.position.set(panelFront+.3,0,tvCenter);
+ block(cabinet,0,42,0,28.2,33.5,150,lacquer);
+ block(cabinet,0,75.5,0,30,1.5,150,duna);
+ for(const z of [-37.5,37.5])block(cabinet,28.2,42.2,z,1.8,33,74.6,lacquer);
+ const column=(panelRight+far)/2;
  art('01-Palma-28x35.jpg',column,151.5,28,35,false);
  art('05-Cordillera-28x35.jpg',column,108.5,28,35,false);
  block(ledge,-1,84,6,22,4,52,white);
