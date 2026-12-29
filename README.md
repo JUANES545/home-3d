@@ -2,7 +2,7 @@
 
 [Home](https://juanes545.github.io/home-3d/) · [Workshop view](https://juanes545.github.io/home-3d/room-divider/)
 
-The three transparent textures in `baskets/` are cutouts from the user's Glenmal reference image. Each file name identifies the basket diameter in centimetres. The Bonaire shelves are modeled in 3D; their internal layout is approximate.
+The three transparent textures in `baskets/` are cutouts from the user's Glenmal reference image. Each file name identifies the basket diameter in centimetres.
 
 GitHub Pages serves the root of `main` without a build step. Keep `room-divider/` as a direct entry point, not a redirect or a camera setting. The workshop only loads its own files and the bundled MIT-licensed Three.js runtime. The home imports the divider dimensions, not the other way around.
 

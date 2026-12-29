@@ -36,10 +36,10 @@ summary{cursor:pointer;font-weight:600;padding:12px 0} a{color:#215646}</style>
 <p>Arriba: Ø 30 cm. Abajo: Ø 25 cm a la izquierda y Ø 20 cm a la derecha.</p>
 <label for="shelfStyle">Repisa sobre el sofá</label>
 <select id="shelfStyle">
-<option value="bonaire">2 Bonaire de 100 cm</option>
+<option value="short">Flotante de 75 cm</option>
 <option value="board">Tabla anterior de 200 cm</option>
 </select>
-<p id="bonaireInfo"><a href="https://www.homecenter.com.co/homecenter-co/product/3120194/repisa-flotante-multiusos-bonaire-melamina-color-madera-100x21x20-cm-homestyle/3120194/">Bonaire · Homecenter 3120194</a><br>Cada una: 100 ancho × 21 alto × 20 fondo (cm). Borde inferior a 110 cm del piso. Puede quedar poco espacio para la cabeza.</p>
+<p id="shortInfo">A medida: 75 de largo × 15 de fondo × 1,9 de espesor (cm). <a href="https://www.homecenter.com.co/homecenter-co/product/309826/pino-cepillado-1x8-pulgadas-19x185cm-3962m-timbermac/309826/">Pino cepillado · Homecenter</a>. Corte, acabado mate y herrajes compatibles aparte.<br>Queda sobre unos 29 cm del extremo del sofá. Revisar el espacio para la cabeza al sentarse.</p>
 <p id="boardInfo" hidden>Tabla: 200 ancho × 1,9 alto × 13,8 fondo (cm). El gabinete sobresale 2 mm.</p>
 <p>Superficie a 131 cm del piso. Por verificar: paso de la canaleta y ventilación.</p>
 <h2>BrightRow · Anclaje independiente al muro</h2>
@@ -303,7 +303,7 @@ function start(){
    const face=new T.MeshBasicMaterial({map:tex,alphaTest:.5,toneMapped:false});
    mesh(longWall,new T.PlaneGeometry(d,d),face,back-depth-.17,y,z).rotation.y=-Math.PI/2;
  }
- const board=group(longWall),bonaire=group(longWall);
+ const board=group(longWall);
  // Continuous front edge with a concealed vent and cable opening below BrightRow.
  block(board,243.2,129.1,-53,6.3,1.9,200,oak);
  block(board,254,129.1,-53,3,1.9,200,oak);
@@ -311,22 +311,19 @@ function start(){
  block(board,249.5,129.1,32.5,4.5,1.9,29,oak);
  // Local x runs from the rounded front to the cable chase, z from left to right.
  const shelfShape=new T.Shape();
- shelfShape.moveTo(20,0);shelfShape.lineTo(2,0);shelfShape.quadraticCurveTo(0,0,0,-2);
- shelfShape.lineTo(0,-98);shelfShape.quadraticCurveTo(0,-100,2,-100);
- shelfShape.lineTo(20,-100);shelfShape.closePath();
- const shelfPanel=new T.ExtrudeGeometry(shelfShape,{depth:1.5,bevelEnabled:false});
+ shelfShape.moveTo(15,0);shelfShape.lineTo(3,0);
+ shelfShape.absarc(3,-3,3,Math.PI/2,Math.PI);
+ shelfShape.lineTo(0,-72);shelfShape.absarc(3,-72,3,Math.PI,Math.PI*1.5);
+ shelfShape.lineTo(15,-75);shelfShape.closePath();
+ // Match the original vent under BrightRow: x 249.5–254, z -8–18.
+ const vent=new T.Path();
+ vent.moveTo(7.5,-27);vent.lineTo(12,-27);vent.lineTo(12,-53);vent.lineTo(7.5,-53);vent.closePath();
+ shelfShape.holes.push(vent);
+ const shelfPanel=new T.ExtrudeGeometry(shelfShape,{depth:1.9,bevelEnabled:false});
  const {position:shelfPos,uv:shelfUV}=shelfPanel.attributes;
- for(let i=0;i<shelfPos.count;i++)shelfUV.setXY(i,shelfPos.getX(i)/20,-shelfPos.getY(i)/100);
- const lightWood=mat('#deb98c',map),shelfWhite=mat('#fffefa');
- const rod=new T.CylinderGeometry(.9,.9,18,24);
- for(const left of [-153,-53]){
-   const unit=group(bonaire);
-   unit.position.set(depth-20,110,left);
-   for(const y of [0,19.5])mesh(unit,shelfPanel,lightWood,0,y,0).rotation.x=-Math.PI/2;
-   for(const x of [2.5,10,17.5])mesh(unit,rod,lightWood,x,10.5,2.5);
-   for(const z of [39,89.5])block(unit,1.5,1.5,z,18.5,18,1.5,lightWood);
-   block(unit,.1,1.5,64.25,1.4,18,52,shelfWhite);
- }
+ for(let i=0;i<shelfPos.count;i++)shelfUV.setXY(i,shelfPos.getX(i)/15,-shelfPos.getY(i)/75);
+ const shortShelf=mesh(longWall,shelfPanel,mat('#e5c598',map),depth-15,129.1,-35);
+ shortShelf.rotation.x=-Math.PI/2;
  // BrightRow: use the assembled-product diagram, not the inconsistent catalog row.
  const brightBox=group(longWall),wovenDoor=group(brightBox);
  brightBox.position.y=-2;
@@ -377,7 +374,6 @@ function start(){
  }
  const lakeTexture=new T.CanvasTexture(lakeCanvas);lakeTexture.colorSpace=T.SRGBColorSpace;
  const trailingPot=group(longWall);
- trailingPot.position.z=9;
  mesh(trailingPot,new T.CylinderGeometry(4.5,3,8,24),clay,249,135,-40);
  for(let j=-2;j<=2;j++){
    for(let i=0;i<[4,7,5,8,3][j+2];i++){
@@ -393,7 +389,7 @@ function start(){
  for(const n of [0,.08,.92,1])edgeFade.addColorStop(n,n===0||n===1?'transparent':'black');
  washCtx.globalCompositeOperation='destination-in';washCtx.fillStyle=edgeFade;washCtx.fillRect(0,0,512,128);
  const washMat=new T.MeshBasicMaterial({map:new T.CanvasTexture(ledWash),transparent:true,depthWrite:false,blending:T.AdditiveBlending});
- const shelfWash=mesh(longWall,new T.PlaneGeometry(216,37),washMat,256.9,0,-53);
+ const shelfWash=mesh(longWall,new T.PlaneGeometry(1,37),washMat,256.9,110.6,-53);
  shelfWash.rotation.y=-Math.PI/2;
  function device(p,x,y,z,d,h,w){
    block(p,x,y,z,d,h,w,black);
@@ -784,11 +780,12 @@ function start(){
    beam.visible=inside;
    wovenDoor.position.z=$('slideDoor').checked?37:0;
    archGlass.visible=$('archMirror').checked;tallGlass.visible=!archGlass.visible;
-   const paired=$('shelfStyle').value==='bonaire';
-   bonaire.visible=paired;board.visible=!paired;
-   $('bonaireInfo').hidden=!paired;$('boardInfo').hidden=paired;
-   trailingPot.position.x=paired?-6.2:0;
-   shelfWash.position.y=(paired?110:129.1)-18.5;
+   const short=$('shelfStyle').value==='short';
+   shortShelf.visible=short;board.visible=!short;
+   $('shortInfo').hidden=!short;$('boardInfo').hidden=short;
+   trailingPot.position.set(short?-1.2:0,0,short?14.75:9);
+   shelfWash.position.z=short?2.5:-53;
+   shelfWash.scale.x=short?75:216;
    washMat.opacity=Number($('shelfLight').value)/100;
    equipment.visible=!$('platesOnly').checked;
    brightBox.visible=equipment.visible&&!$('openBox').checked;
