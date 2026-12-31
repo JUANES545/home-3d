@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Montaje de The Frame 55″ · Mi sala</title>
-<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="guide.css?v=2">
 <main>
   <header>
     <a href="../">← Volver a la sala</a>
@@ -46,6 +46,7 @@
           </g>
         </defs>
         <g id="elevation">
+          <g id="wallDetail">
           <rect width="800" height="530" fill="#eeeae1"/>
           <rect x="57.5" width="685" height="492" fill="#f9f6ed"/>
           <rect x="184.375" width="431.25" height="472" fill="url(#arena)"/>
@@ -65,19 +66,24 @@
             <path d="M400 300v87" stroke="#bfb9ae"/>
             <path d="M212.5 300H587.5" stroke="#c9a476" stroke-width="5"/>
           </g>
-          <g id="wallDetail">
             <rect x="245.26" y="78.4" width="309.48" height="177.2" fill="#fff" fill-opacity=".32" stroke="#285444" stroke-width="2" stroke-dasharray="7 4"/>
-            <g id="wood" fill="url(#pine)" stroke="#90551e">
-              <rect x="279" y="86" width="81" height="49" rx="4"/>
-              <rect x="440" y="86" width="81" height="49" rx="4"/>
+            <g id="wood" fill="url(#pine)" stroke="#90551e" stroke-width=".8">
+              <g id="upper"><rect x="277" y="99.975" width="80" height="10"/><rect x="443" y="99.975" width="80" height="10"/></g>
+              <g id="lower"><rect x="277" y="109.975" width="80" height="10"/><rect x="443" y="109.975" width="80" height="10"/></g>
+              <rect x="294" y="47" width="212" height="23" rx="3" stroke="none" fill="#fff6e7"/>
+              <text x="400" y="63" stroke="none" fill="#523719">2 × 4 cm de alto por placa</text>
             </g>
             <g id="paper">
               <rect x="250" y="82" width="150" height="65" fill="#fffefa" stroke="#63796c"/>
               <rect x="400" y="82" width="150" height="65" fill="#fffefa" stroke="#63796c"/>
-              <text x="324" y="137">T1 · 55″</text><text x="476" y="137">T6 · 55″</text>
+              <text x="299" y="137">T1 · 55″</text><text x="501" y="137">T6 · 55″</text>
             </g>
             <g id="rails" stroke="#914b25" stroke-dasharray="5 3" stroke-width="1.3">
-              <path d="M214 103.725H586M214 116.225H586"/>
+              <path d="M225 103.725H575M225 116.225H575"/>
+              <g stroke="none" fill="#693718">
+                <text x="302" y="74">155,31 cm</text><text x="502" y="74">150,31 cm</text>
+                <path d="M247 70H233V103.725h17M554 70h14v46.225h-18" fill="none" stroke="#914b25" stroke-dasharray="none"/>
+              </g>
             </g>
             <g id="plates" fill="#334b50">
               <rect x="277" y="100.975" width="80" height="18" rx="2"/>
@@ -130,13 +136,16 @@
           <text x="109" y="478">Concreto</text>
           <g id="cladding">
             <rect x="182" y="88" width="69" height="355" fill="url(#arena)"/>
-            <rect id="insert" x="182" y="169" width="69" height="108" fill="url(#pine)" stroke="#90551e"/>
+            <g id="insert" fill="url(#pine)" stroke="#90551e" stroke-width="2">
+              <rect x="182" y="96" width="69" height="120"/>
+              <rect x="182" y="216" width="69" height="120"/>
+            </g>
             <text x="216" y="74">23 mm</text>
             <text x="216" y="478">WPC</text>
           </g>
           <g id="sidePlate">
             <path d="M251 181h18v56h17v-12h8v26h-43z" fill="#334b50"/>
-            <text x="270" y="155">C / D</text>
+            <text x="278" y="155" font-size="18">C / D</text>
           </g>
           <g id="sidePaper">
             <path d="M352 143v148" stroke="#fff" stroke-width="10"/>
@@ -149,12 +158,19 @@
             <text x="347" y="74">27,5 mm</text><text x="347" y="478">TV</text>
             <g id="sideClip">
               <path d="M306 189h-34v46h11v-32h23z" fill="#987038"/>
-              <text x="287" y="315">A / B</text>
+              <text x="279" y="315" font-size="18">A / B</text>
             </g>
           </g>
           <g id="support">
-            <path d="M264 218H99m18-17-18 17 18 17" fill="none" stroke="#17483b" stroke-width="7"/>
-            <text x="120" y="264">Anclaje</text>
+            <path d="M264 240H99m18-17-18 17 18 17" fill="none" stroke="#17483b" stroke-width="7"/>
+            <text x="120" y="290">Anclaje</text>
+          </g>
+          <g id="sideKey" text-anchor="start">
+            <text x="475" y="154" font-weight="600">Pino · Sin validar</text>
+            <text x="475" y="193">Dos listones por placa</text>
+            <text x="475" y="228">4 + 4 cm de alto</text>
+            <text x="475" y="263">23 mm de espesor total</text>
+            <text x="475" y="322">Apoyo no estructural</text>
           </g>
           <text id="sideNote" x="400" y="516"></text>
         </g>
@@ -176,7 +192,7 @@
         <li><b>Plantillas de 55″</b><p>Manual, paso 3 · Tipo 1. Presenta el papel original con T1 a la izquierda y T6 a la derecha. Alinea ambas marcas de 55″, no las de 65″. Comprueba el eje y el nivel sin perforar.</p></li>
         <li><b>Ejes y ranuras</b><p>Los enganches quedan a 22,6 cm a cada lado del eje del WPC. Los 45,2 cm entre ejes no son una distancia entre taladros.</p><p>Centros de ranuras desde el piso: 155,31 cm arriba (10,13 cm bajo el borde superior) y 150,31 cm abajo. Entre filas: 5 cm. Tolerancia de la tabla: ±5 mm.</p></li>
         <li><b>Revisión profesional</b><p>Antes de intervenir, un profesional debe comprobar el concreto, las redes ocultas, la ruta del cable desde la toma inferior y la holgura del TV. Debe validar el apoyo y el anclaje al concreto sin cargar el WPC.</p><p>Si algo no está confirmado, detén el montaje. La animación no valida la instalación.</p></li>
-        <li><b>Separador de pino</b><p>El dibujo muestra un apoyo continuo por placa en lugar del WPC local: pino de 23 mm a ras, sin función estructural. Un cuadro de madera por tornillo es otra propuesta, sin validar.</p><p>Ninguna tiene aprobación de Samsung. Ambas requieren revisión profesional. No deduzcas cortes ni des por válidos los tornillos de 55 mm.</p></li>
+        <li><b>Separadores de pino</b><p>Propuesta sin aprobación de Samsung: cuatro listones en lugar del WPC local. Dos por placa, uno sobre otro en el mismo plano. Cada uno tiene 4 cm de alto: 8 cm en total y 23 mm de espesor a ras.</p><p>Un solo listón no cubre las filas separadas 5 cm. El pino no es estructural. Que quepan dos no valida el apoyo ni los anclajes. Requiere revisión profesional previa.</p><p>No deduzcas cortes ni des por válidos los tornillos de 55 mm.</p></li>
         <li><b>Placas C y D</b><p>C a la izquierda y D a la derecha, con los enganches hacia dentro. Cada placa mide 32 × 7,2 cm.</p><p>Ocho fijaciones al concreto, cuatro por placa. Transfiere las marcas solo del papel original y respeta las estrellas inferiores. El profesional debe validar las fijaciones para el muro real.</p></li>
         <li><b>Colgar entre dos</b><p>Con las fijaciones verificadas y el cable libre, dos personas levantan el TV y lo acercan a las placas. Sigan el manual para encajar ambos lados sin forzar.</p><p>Antes de soltarlo, comprueben ambos enganches según Samsung. Si uno no asienta, mantengan el apoyo y deténganse.</p></li>
       </ol>
@@ -184,5 +200,5 @@
   </div>
   <p class="limit">Esquema orientativo. El WPC no soporta el TV. La alternativa con pino requiere revisión profesional y no cuenta con aprobación de Samsung.</p>
 </main>
-<script src="guide.js"></script>
+<script src="guide.js?v=2"></script>
 </html>

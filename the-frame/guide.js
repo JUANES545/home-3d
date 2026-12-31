@@ -34,7 +34,8 @@ function draw(){
     const gap=100*(1-wood);
     move('cladding',gap,0);
     move('sidePlate',gap+165*(1-mount),0);
-    move('sideTV',335-335*ramp(71,76),-30*(lift-seat));
+    move('sideTV',335-335*ramp(71,76),-20*(lift-seat));
+    fade('sideKey',ramp(76,78));
     fade('sideClip',ramp(10,16));
     move('sideClip',-70*(1-ramp(10,17)),0);
     fade('sidePaper',ramp(19,23)*(1-ramp(38,43)));
@@ -59,7 +60,8 @@ function draw(){
   fade('proposal',ramp(50,53)*(1-ramp(66,70)));
   fade('axes',ramp(30,36)*(1-ramp(42,48))+ramp(58,63)*(1-ramp(68,71)));
   fade('wood',wood);
-  move('wood',0,38*(1-wood));
+  move('upper',0,-24*(1-wood));
+  move('lower',0,24*(1-wood));
   fade('plates',mount);
   move('plates',0,56*(1-mount));
   fade('tv',preview+ramp(70,73));
