@@ -55,6 +55,7 @@ function draw(){
   fade('rear',ramp(9,12)*(1-ramp(18,21)));
   move('clips',0,-65*(1-ramp(10,17)));
   fade('paper',ramp(19,23)*(1-ramp(39,44)));
+  fade('paperRows',marking);
   move('paper',0,66*(1-ramp(20,27)));
   fade('marking',marking);
   fade('check',ramp(41,43)*(1-ramp(48,51)));
