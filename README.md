@@ -1,6 +1,8 @@
 # Home 3D
 
-[Home](https://juanes545.github.io/home-3d/) · [Workshop view](https://juanes545.github.io/home-3d/room-divider/)
+[Home](https://juanes545.github.io/home-3d/) · [Workshop view](https://juanes545.github.io/home-3d/room-divider/) · [The Frame walkthrough](https://juanes545.github.io/home-3d/the-frame/)
+
+The walkthrough uses one timeline for both SVG views. It illustrates positioning, not drilling or cutting coordinates. Keep hardware references specific to the 55-inch LS03HE and distinguish the proposed spacer from the manufacturer's instructions.
 
 The three transparent textures in `baskets/` are cutouts from the user's Glenmal reference image. Each file name identifies the basket diameter in centimetres.
 
