@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Montaje de The Frame 55″ · Mi sala</title>
-<link rel="stylesheet" href="guide.css?v=2">
+<link rel="stylesheet" href="guide.css?v=3">
 <main>
   <header>
     <a href="../">← Volver a la sala</a>
@@ -21,7 +21,7 @@
       <svg viewBox="0 0 800 530" role="img" aria-labelledby="sceneTitle">
         <title id="sceneTitle">Pared del televisor</title>
         <defs>
-          <pattern id="arena" width="9.80114" height="530" patternUnits="userSpaceOnUse">
+          <pattern id="arena" width="9.88636" height="530" patternUnits="userSpaceOnUse">
             <rect width="10" height="530" fill="#d8c9bd"/>
             <path d="M1 0V530" stroke="#b9a99c" stroke-width="2"/>
             <path d="M4 0V530" stroke="#eee4db" stroke-width="3"/>
@@ -49,7 +49,7 @@
           <g id="wallDetail">
           <rect width="800" height="530" fill="#eeeae1"/>
           <rect x="57.5" width="685" height="492" fill="#f9f6ed"/>
-          <rect x="184.375" width="431.25" height="472" fill="url(#arena)"/>
+          <rect x="182.5" width="435" height="472" fill="url(#arena)"/>
           <path fill="#a48a73" d="M57.5 472h685v20h-685z"/>
           <path d="M0 492H800" stroke="#52463a" stroke-width="3"/>
           <g fill="#283a34" font-size="19">
@@ -70,20 +70,15 @@
             <g id="wood" fill="url(#pine)" stroke="#90551e" stroke-width=".8">
               <g id="upper"><rect x="277" y="99.975" width="80" height="10"/><rect x="443" y="99.975" width="80" height="10"/></g>
               <g id="lower"><rect x="277" y="109.975" width="80" height="10"/><rect x="443" y="109.975" width="80" height="10"/></g>
-              <rect x="294" y="47" width="212" height="23" rx="3" stroke="none" fill="#fff6e7"/>
-              <text x="400" y="63" stroke="none" fill="#523719">2 × 4 cm de alto por placa</text>
+              <g id="woodLabel">
+                <rect x="294" y="47" width="212" height="23" rx="3" stroke="none" fill="#fff6e7"/>
+                <text x="400" y="63" stroke="none" fill="#523719">2 × 4 cm de alto por placa</text>
+              </g>
             </g>
             <g id="paper">
               <rect x="250" y="82" width="150" height="65" fill="#fffefa" stroke="#63796c"/>
               <rect x="400" y="82" width="150" height="65" fill="#fffefa" stroke="#63796c"/>
-              <text x="299" y="137">T1 · 55″</text><text x="501" y="137">T6 · 55″</text>
-            </g>
-            <g id="rails" stroke="#914b25" stroke-dasharray="5 3" stroke-width="1.3">
-              <path d="M225 103.725H575M225 116.225H575"/>
-              <g stroke="none" fill="#693718">
-                <text x="302" y="74">155,31 cm</text><text x="502" y="74">150,31 cm</text>
-                <path d="M247 70H233V103.725h17M554 70h14v46.225h-18" fill="none" stroke="#914b25" stroke-dasharray="none"/>
-              </g>
+              <text x="299" y="98">T1 · 55″</text><text x="501" y="98">T6 · 55″</text>
             </g>
             <g id="plates" fill="#334b50">
               <rect x="277" y="100.975" width="80" height="18" rx="2"/>
@@ -91,10 +86,25 @@
               <path fill="#f1cd87" d="M335 105h10v-5l8 10-8 10v-5h-10zM465 105h-10v-5l-8 10 8 10v-5h10z"/>
               <text x="306" y="115" fill="white">C</text><text x="494" y="115" fill="white">D</text>
             </g>
-            <g id="axes">
-              <path d="M343.5 92v68m113-68v68M343.5 154h113" stroke="#17483b" stroke-width="1.5" stroke-dasharray="4 2"/>
-              <rect x="340" y="162" width="120" height="22" rx="3" fill="#17483b"/>
-              <text x="400" y="177" fill="white">Ejes · 45,2 cm</text>
+            <g id="marking">
+              <rect x="229" y="42" width="342" height="35" rx="3" fill="#fffefa"/>
+              <text x="400" y="56">Alturas desde la baldosa · cm</text>
+              <text x="315" y="72" fill="#7c3812">Superior 155,31</text>
+              <text x="488" y="72" fill="#17483b">Inferior 150,31</text>
+              <g fill="none" stroke-width="1.7">
+                <path d="M259 76V103.725H277M357 103.725H443M523 103.725H535" stroke="#7c3812"/>
+                <path d="M541 76V116.225H523M443 116.225H357M277 116.225H265" stroke="#17483b" stroke-dasharray="4 1.5"/>
+                <path d="M388 103.725h8m-4 0v12.5m-4 0h8" stroke="#233932"/>
+              </g>
+              <rect x="364" y="121" width="56" height="20" rx="2" fill="#fffefa"/>
+              <text x="392" y="136">5 cm</text>
+              <path d="M343.5 120V151L291 172M400 143V172M456.5 120V151L509 172" stroke="#17483b" stroke-width="1.5" fill="none"/>
+              <rect x="237" y="172" width="326" height="71" rx="4" fill="#17483b"/>
+              <g fill="white">
+                <text x="291" y="190">C · 64,4</text><text x="400" y="190">Centro · 87</text><text x="509" y="190">D · 109,6</text>
+                <text x="400" y="211">Desde el borde izquierdo del WPC · cm</text>
+                <text x="400" y="233">45,2 entre ejes · No perforar en los ejes</text>
+              </g>
             </g>
             <g id="check" fill="#794018">
               <rect x="270" y="190" width="260" height="44" rx="4" fill="#fff6e7"/>
@@ -184,10 +194,16 @@
         <button id="repeat">Repetir</button>
       </div>
     </section>
+      <div class="reference">
+        <h2>Referencia de marcado</h2>
+        <p><b>Desde la baldosa terminada:</b> centros de las ranuras a <b>155,31 cm</b> (fila superior) y <b>150,31 cm</b> (inferior). Separación: 5 cm. Tabla: ±5 mm.</p>
+        <p><b>Desde el borde izquierdo del WPC:</b> eje C a 64,4 cm, centro a 87 cm y eje D a 109,6 cm. Si el ancho es 174 cm, cada enganche queda a 64,4 cm del borde más cercano.</p>
+        <p><strong>No perfores en los ejes.</strong> Los 45,2 cm separan los enganches. Para las ocho marcas, centra y nivela el papel original con T1 a la izquierda y T6 a la derecha, ambas en 55″. Copia solo las cuatro marcas de cada placa indicadas en el manual, incluidas las estrellas inferiores.</p>
+      </div>
     <aside aria-label="Pasos de la guía">
       <div id="caption" aria-live="polite" aria-atomic="true"></div>
       <ol id="steps">
-        <li><b>Centro y alturas</b><p>Mide el centro real de los 11 paneles Arena (≈172,5 cm en la sala). Desde la baldosa terminada, no desde el guardaescobas de 8 cm, el centro del TV queda a 130 cm.</p><p>TV: 123,79 × 70,88 × 2,75 cm. Bordes a 94,56 y 165,44 cm. Maderkit previsto entre 42 y 77 cm. Quedan 17,56 cm libres.</p></li>
+        <li><b>Centro y alturas</b><p>Centro medido de los 11 paneles Arena: 87 cm desde el borde izquierdo. Desde la baldosa terminada, no desde el guardaescobas de 8 cm, el centro del TV queda a 130 cm.</p><p>TV: 123,79 × 70,88 × 2,75 cm. Bordes a 94,56 y 165,44 cm. Maderkit previsto entre 42 y 77 cm. Quedan 17,56 cm libres.</p></li>
         <li><b>Reverso del TV</b><p>Manual, paso 2 · Tipo B. Identifica A y B en la parte trasera y la pieza N para 55″. Comprueba posición y orientación en el dibujo del fabricante.</p></li>
         <li><b>Plantillas de 55″</b><p>Manual, paso 3 · Tipo 1. Presenta el papel original con T1 a la izquierda y T6 a la derecha. Alinea ambas marcas de 55″, no las de 65″. Comprueba el eje y el nivel sin perforar.</p></li>
         <li><b>Ejes y ranuras</b><p>Los enganches quedan a 22,6 cm a cada lado del eje del WPC. Los 45,2 cm entre ejes no son una distancia entre taladros.</p><p>Centros de ranuras desde el piso: 155,31 cm arriba (10,13 cm bajo el borde superior) y 150,31 cm abajo. Entre filas: 5 cm. Tolerancia de la tabla: ±5 mm.</p></li>
@@ -200,5 +216,5 @@
   </div>
   <p class="limit">Esquema orientativo. El WPC no soporta el TV. La alternativa con pino requiere revisión profesional y no cuenta con aprobación de Samsung.</p>
 </main>
-<script src="guide.js?v=2"></script>
+<script src="guide.js?v=3"></script>
 </html>

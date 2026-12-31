@@ -45,9 +45,10 @@ function draw(){
     $('sideNote').textContent=active<4?'Capas separadas · Sin escala':active===4?'El peso va al concreto':active<7?'Pino a ras · Propuesta sin validar':'Verificar ambos enganches';
     return;
   }
-  const zoom=ramp(9,17)+ramp(20,26)-2*ramp(66,73);
+  const zoom=ramp(9,17)+ramp(20,26)-2*ramp(70,74);
   const scale=1+.6*zoom;
-  $('wallDetail').setAttribute('transform',`translate(400 ${167+Math.min(1,zoom)*84}) scale(${scale}) translate(-400 -167)`);
+  const marking=ramp(28,30)*(1-ramp(40,41))+ramp(59,60)*(1-ramp(70,71));
+  $('wallDetail').setAttribute('transform',`translate(400 ${167+Math.min(1,zoom)*84+55*marking}) scale(${scale}) translate(-400 -167)`);
   fade('measure',1-ramp(8,11)+ramp(78,80));
   $('ruler').setAttribute('stroke-dasharray',`${370*ramp(0,5)} 400`);
   fade('furniture',1-ramp(9,13)+ramp(67,71));
@@ -55,15 +56,14 @@ function draw(){
   move('clips',0,-65*(1-ramp(10,17)));
   fade('paper',ramp(19,23)*(1-ramp(39,44)));
   move('paper',0,66*(1-ramp(20,27)));
-  fade('rails',ramp(28,33)*(1-ramp(40,44)));
-  fade('check',ramp(39,42)*(1-ramp(48,51)));
-  fade('proposal',ramp(50,53)*(1-ramp(66,70)));
-  fade('axes',ramp(30,36)*(1-ramp(42,48))+ramp(58,63)*(1-ramp(68,71)));
+  fade('marking',marking);
+  fade('check',ramp(41,43)*(1-ramp(48,51)));
+  fade('woodLabel',1-ramp(58,59));
+  fade('proposal',ramp(50,53)*(1-ramp(58,59)));
   fade('wood',wood);
   move('upper',0,-24*(1-wood));
   move('lower',0,24*(1-wood));
   fade('plates',mount);
-  move('plates',0,56*(1-mount));
   fade('tv',preview+ramp(70,73));
   move('tv',0,38*(ramp(68,70)-lift)-12*(lift-seat));
 }
@@ -108,9 +108,11 @@ function play(){
   frame=requestAnimationFrame(tick);
 }
 function jump(i){
+  if(lateral&&(i===3||i===6))$('front').click();
   show(i*interval+(i===steps.length-1?9:6));
   pause();
-  if($('player').getBoundingClientRect().bottom<innerHeight/2)$('player').scrollIntoView({block:'start'});
+  const scene=document.querySelector('svg');
+  if(scene.getBoundingClientRect().top<0)scene.scrollIntoView({block:'start'});
 }
 $('play').onclick=()=>frame?pause():play();
 $('repeat').onclick=()=>{pause();show(0);play()};
